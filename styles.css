@@ -1306,39 +1306,3 @@ body:has(.nova:not(.hidden)){background:#111b34!important;color:#f5f6ff!importan
  .application .app-content{width:100%!important;flex:1 1 auto!important;min-height:0!important;padding-top:27px!important}
 }
 @media(max-width:900px){.application .orbiqra-desktop-topbar{display:none!important}}
-
-
-/* ORBIQRA WHITE TYPOGRAPHY — high-contrast navigation, topbar and workspace text */
-.application #orbiqra-collapsible-sidebar .orbiqra-collapsed-rail>a,
-.application #orbiqra-collapsible-sidebar .orbiqra-collapsed-rail>a span,
-.application #orbiqra-collapsible-sidebar .orbiqra-rail-toggle,
-.application #orbiqra-collapsible-sidebar .orbiqra-sidebar-close,
-.application #orbiqra-collapsible-sidebar .nova-app-sidebar-main .logo,
-.application #orbiqra-collapsible-sidebar .nova-app-sidebar-main .orbiqra-wordmark,
-.application #orbiqra-collapsible-sidebar .nova-app-sidebar-main .workspace-label,
-.application #orbiqra-collapsible-sidebar .nova-app-sidebar-main .workspace-label span,
-.application #orbiqra-collapsible-sidebar .nova-app-sidebar-main .workspace-card strong,
-.application #orbiqra-collapsible-sidebar .nova-app-sidebar-main .workspace-card small,
-.application #orbiqra-collapsible-sidebar .nova-app-sidebar-main .sidebar-design-head,
-.application #orbiqra-collapsible-sidebar .nova-app-sidebar-main .nova-nav-group-title,
-.application #orbiqra-collapsible-sidebar .nova-app-sidebar-main .nav-link,
-.application #orbiqra-collapsible-sidebar .nova-app-sidebar-main .nav-link .navicon,
-.application #orbiqra-collapsible-sidebar .nova-app-sidebar-main .nav-link .nova-nav-arrow,
-.application #orbiqra-collapsible-sidebar .nova-app-sidebar-main .sidebar-logout,
-.application #orbiqra-collapsible-sidebar .nova-app-sidebar-main .sidebar-bottom>span,
-.application .orbiqra-desktop-topbar,
-.application .orbiqra-desktop-topbar-left,
-.application .orbiqra-desktop-topbar-left strong,
-.application .orbiqra-desktop-topbar-right,
-.application .orbiqra-topbar-divider,
-.application .app-breadcrumb,
-.application .app-page-head h1,
-.application .app-page-head p,
-.application .nova-topbar-location,
-.application .nova-topbar-status,
-.application .panel-title,
-.application .stat-panel>span,
-.application .stat-panel>small{color:#fff!important}
-.application #orbiqra-collapsible-sidebar .nova-app-sidebar-main .nav-link:hover:not(.active),
-.application #orbiqra-collapsible-sidebar .nova-app-sidebar-main .nav-link.active{color:#fff!important}
-@media(max-width:900px){.application .mobile-app-header .logo,.application .mobile-app-menu a,.application .app-breadcrumb{color:#fff!important}}
