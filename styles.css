@@ -1306,3 +1306,35 @@ body:has(.nova:not(.hidden)){background:#111b34!important;color:#f5f6ff!importan
  .application .app-content{width:100%!important;flex:1 1 auto!important;min-height:0!important;padding-top:27px!important}
 }
 @media(max-width:900px){.application .orbiqra-desktop-topbar{display:none!important}}
+
+/* ORBIQRA WHITE SURFACES — text colors intentionally inherited unchanged */
+:root{--oq-white-panel:rgba(255,255,255,.13);--oq-white-panel-hover:rgba(255,255,255,.19);--oq-white-border:rgba(255,255,255,.44)}
+.application #orbiqra-collapsible-sidebar,
+.application #orbiqra-collapsible-sidebar.orbiqra-expanded{background:linear-gradient(160deg,#26314c,#26344e)!important;border-right:1px solid var(--oq-white-border)!important}
+.application #orbiqra-collapsible-sidebar .orbiqra-rail-toggle,
+.application #orbiqra-collapsible-sidebar .orbiqra-collapsed-rail>a:hover,
+.application #orbiqra-collapsible-sidebar .orbiqra-sidebar-close{background:var(--oq-white-panel)!important;border-color:var(--oq-white-border)!important;box-shadow:0 5px 18px #06132916!important}
+.application #orbiqra-collapsible-sidebar .orbiqra-rail-separator{background:linear-gradient(#ffffffdc,#ffffff57,transparent)!important}
+.application #orbiqra-collapsible-sidebar .nova-app-sidebar-main{background:linear-gradient(160deg,#28354e,#27354e)!important}
+.application #orbiqra-collapsible-sidebar .nova-app-sidebar-main .workspace-card{background:var(--oq-white-panel)!important;border-color:var(--oq-white-border)!important;box-shadow:none!important}
+.application #orbiqra-collapsible-sidebar .nova-app-sidebar-main .workspace-avatar{background:rgba(255,255,255,.26)!important;box-shadow:inset 0 1px 0 #ffffff80!important}
+.application #orbiqra-collapsible-sidebar .nova-app-sidebar-main .nav-link.active{background:rgba(255,255,255,.22)!important;border-color:rgba(255,255,255,.54)!important;box-shadow:none!important}
+.application #orbiqra-collapsible-sidebar .nova-app-sidebar-main .nav-link:hover:not(.active){background:var(--oq-white-panel-hover)!important;border-color:var(--oq-white-border)!important}
+.application #orbiqra-collapsible-sidebar .nova-app-sidebar-main .sidebar-design-head,
+.application #orbiqra-collapsible-sidebar .nova-app-sidebar-main .sidebar-bottom{border-color:var(--oq-white-border)!important}
+.application #orbiqra-collapsible-sidebar .nova-app-sidebar-main .sidebar-theme-toggle{background:var(--oq-white-panel)!important;border-color:var(--oq-white-border)!important}
+.application .orbiqra-desktop-topbar{background:rgba(255,255,255,.15)!important;border-bottom:1px solid var(--oq-white-border)!important;box-shadow:0 8px 22px #0c183119!important}
+.application .orbiqra-topbar-dot,.application .orbiqra-topbar-live{background:#fff!important;box-shadow:0 0 10px #ffffff78!important}
+.application .stat-panel,.application .panel,.application .stage,.application .billing-plan{background:rgba(255,255,255,.12)!important;border:1px solid rgba(255,255,255,.38)!important;box-shadow:0 16px 37px #0d163629!important}
+.application .stat-panel:nth-child(2),.application .stat-panel:nth-child(3),.application .stat-panel:nth-child(4){background:rgba(255,255,255,.12)!important}
+.application .stat-icon.lp-icon-3d{background:rgba(255,255,255,.22)!important;border-color:rgba(255,255,255,.53)!important}
+.application .data-table thead{background:rgba(255,255,255,.14)!important}
+.application .data-table td{border-color:rgba(255,255,255,.27)!important}
+.application .pipeline-card{background:rgba(255,255,255,.14)!important;border-color:rgba(255,255,255,.47)!important}
+.application .ai-metric,.application .ai-metric:nth-child(2),.application .ai-metric:nth-child(3){background:rgba(255,255,255,.13)!important;border-color:rgba(255,255,255,.4)!important}
+.application .ai-banner{background:linear-gradient(125deg,#354768,#37445d)!important;border-color:rgba(255,255,255,.5)!important}
+.application .ai-score{border-color:rgba(255,255,255,.54)!important;background:rgba(255,255,255,.14)!important}
+.website.nova .nova-stage{border-color:rgba(255,255,255,.52)!important;background:linear-gradient(120deg,#ffffff32,#ffffff09)!important}
+.website.nova .nova-float{border-color:rgba(255,255,255,.55)!important;background:#ffffff26!important}
+.website.nova .nova-screen-metrics>div,.website.nova .nova-mini-grid article,.website.nova .nova-plan{border-color:rgba(255,255,255,.46)!important}
+@media(max-width:900px){.application .mobile-app-header,.application .mobile-app-menu{background:rgba(255,255,255,.14)!important;border-color:rgba(255,255,255,.4)!important}}
