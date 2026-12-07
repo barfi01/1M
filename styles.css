@@ -1341,7 +1341,7 @@ body:has(.nova:not(.hidden)){background:#111b34!important;color:#f5f6ff!importan
 .website.nova .nova-stage,.website.nova .nova-screen,.website.nova .nova-screen-main,.website.nova .nova-screen-sidebar,.website.nova .nova-device,.website.nova .nova-glass-panel{background:var(--oq-solid-panel)!important}
 .website.nova .nova-feature-primary,.website.nova .nova-feature-primary .nova-feature-art{background:var(--oq-solid-blue)!important}
 .website.nova .nova-feature-secondary,.website.nova .nova-feature-secondary .nova-feature-art{background:var(--oq-solid-purple)!important}
-.website.nova .nova-feature-visual-card,.website.nova .nova-track-art,.website.nova .nova-mini-grid article,.website.nova .nova-screen-card,.website.nova .nova-float,.website.nova .nova-workflow-card,.website.nova .nova-steps article{background:var(--oq-solid-panel-alt)!important}
+.website.nova .nova-feature-visual-card,.website.nova .nova-track-art,.website.nova .nova-mini-grid article,.website.nova .nova-screen-card,.website.nova .nova-float,.website.nova .nova-workflow-card{background:var(--oq-solid-panel-alt)!important}
 .website.nova .nova-workflow,.website.nova .nova-faq,.website.nova .nova-pricing,.website.nova .nova-cta{background:var(--oq-solid-section)!important}
 .website.nova .nova-plan,.website.nova .nova-price-card,.website.nova .nova-faq-items details,.website.nova .nova-faq details{background:var(--oq-solid-panel)!important}
 .website.nova .nova-plan-featured,.website.nova .nova-pricing .nova-plan-featured{background:var(--oq-solid-purple)!important}
@@ -1794,3 +1794,6 @@ html::-webkit-scrollbar,body::-webkit-scrollbar,
  .application #sidebar-theme-toggle.sidebar-theme-toggle::after,
  .application .app-column,.application .app-content{transition:none!important}
 }
+
+/* Workflow steps are clean text rows, not selected/highlighted cards. */
+.website.nova .nova-steps article{background:transparent!important;background-color:transparent!important;border:0!important;box-shadow:none!important;outline:0!important}
