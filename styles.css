@@ -1288,3 +1288,21 @@ body:has(.nova:not(.hidden)){background:#111b34!important;color:#f5f6ff!importan
  .application #orbiqra-collapsible-sidebar{display:none!important}
 }
 @media(prefers-reduced-motion:reduce){.application #orbiqra-collapsible-sidebar{transition:none!important}}
+
+
+/* Persistent dashboard topbar and vertical rail separator */
+@media(min-width:901px){
+ .application .app-column{display:flex!important;flex-direction:column!important;min-width:0!important;min-height:100vh!important}
+ .application .orbiqra-desktop-topbar{position:sticky!important;top:0!important;z-index:20!important;display:flex!important;align-items:center!important;justify-content:space-between!important;gap:16px!important;min-height:68px!important;height:68px!important;flex-shrink:0!important;padding:0 clamp(20px,3.1vw,46px)!important;box-sizing:border-box!important;border-bottom:1px solid #50668b73!important;background:#1b2a46f5!important;backdrop-filter:blur(18px)!important;color:#dce7fa!important}
+ .application .orbiqra-desktop-topbar-left,.application .orbiqra-desktop-topbar-right{display:flex!important;align-items:center!important;gap:11px!important;font-size:13px!important;white-space:nowrap!important}
+ .application .orbiqra-desktop-topbar-left strong{font-family:Manrope,sans-serif!important;font-size:16px!important;letter-spacing:-.03em!important;color:#fff!important}
+ .application .orbiqra-topbar-dot{width:11px!important;height:11px!important;flex:none!important;border-radius:4px!important;background:#6895ff!important;box-shadow:0 0 13px #6596ff66!important}
+ .application .orbiqra-topbar-divider{color:#7f94ba!important}
+ .application .orbiqra-desktop-topbar-right{font-size:11px!important;font-weight:700!important;letter-spacing:.04em!important;text-transform:uppercase!important;color:#a9bfe6!important}
+ .application .orbiqra-topbar-live{width:7px!important;height:7px!important;border-radius:50%!important;background:#61d6ac!important;box-shadow:0 0 8px #61d6ac70!important}
+ .application #orbiqra-collapsible-sidebar .orbiqra-rail-separator{display:block!important;width:1px!important;min-height:60px!important;flex:1 1 auto!important;max-height:none!important;margin:15px 0 8px!important;background:linear-gradient(180deg,#6080ad80,#7892b13a 70%,transparent)!important;border:0!important}
+ .application #orbiqra-collapsible-sidebar .orbiqra-rail-spacer{display:none!important}
+ .application #orbiqra-collapsible-sidebar .orbiqra-collapsed-rail{gap:10px!important}
+ .application .app-content{width:100%!important;flex:1 1 auto!important;min-height:0!important;padding-top:27px!important}
+}
+@media(max-width:900px){.application .orbiqra-desktop-topbar{display:none!important}}
