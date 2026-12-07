@@ -329,5 +329,25 @@ if(glassStage && window.matchMedia && !window.matchMedia('(prefers-reduced-motio
  document.addEventListener('keydown',event=>{if(event.key==='Escape'&&sidebar.classList.contains('orbiqra-expanded')){expanded(false);open.focus();}});
 })();
 
+
+/* Orbiqra desktop 3D pointer tilt */
+(function initOrbiqra3D(){
+ const stage=document.querySelector('.website.nova .nova-hero-split .nova-stage');
+ if(!stage||!window.matchMedia('(hover: hover) and (min-width: 921px) and (prefers-reduced-motion: no-preference)').matches)return;
+ let raf=0;
+ stage.addEventListener('pointermove',event=>{
+   if(raf)return;
+   raf=requestAnimationFrame(()=>{
+     const r=stage.getBoundingClientRect();
+     const x=Math.max(-1,Math.min(1,(event.clientX-r.left)/r.width*2-1));
+     const y=Math.max(-1,Math.min(1,(event.clientY-r.top)/r.height*2-1));
+     stage.style.setProperty('--oq-tilt-y',(-x*7).toFixed(2)+'deg');
+     stage.style.setProperty('--oq-tilt-x',(y*5).toFixed(2)+'deg');
+     raf=0;
+   });
+ },{passive:true});
+ stage.addEventListener('pointerleave',()=>{stage.style.setProperty('--oq-tilt-x','3deg');stage.style.setProperty('--oq-tilt-y','-5deg')},{passive:true});
+})();
+
 $('year').textContent = new Date().getFullYear();
 (async()=>{await loadSession();await route();})();
