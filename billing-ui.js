@@ -17,7 +17,7 @@ function billingPage(){
     const isPlanned=id!=='starter'&&!p.checkoutReady;
     const label=!isBuyer?'Workspace admin required':active?'Manage existing subscription':!p.checkoutReady?(isPlanned?'Coming soon':'Checkout unavailable'):`Subscribe for $${p.amountUsd}/month`;
     const planText=id==='starter'?'Live CRM: leads, quotes, follow-ups and team invites':id==='growth'?'Planned: expanded team workflows and reporting':'Planned: multi-location tools and priority onboarding';
-    const previewNote=isPlanned?'<p class="subtle-note">Planned features are not yet included. <a href="/contact" style="text-decoration:underline">Ask about this tier</a></p>':'';
+    const previewNote=isPlanned?`<p class="subtle-note">${p.priceConfigured?'Paddle monthly price configured; checkout not yet launched.':'Pricing setup pending.'} Planned features are not yet included. <a href="/contact" style="text-decoration:underline">Ask about this tier</a></p>`:'';
     return `<article class="panel billing-plan"><div class="price-name">${h(p.label)}</div><div class="billing-price">$${p.amountUsd}<small> / month, USD${isPlanned?' (planned)':''}</small></div><p class="subtle-note">${h(planText)}</p>${available?'<label class="field" style="margin:14px 0 12px">Discount code (optional)<input class="billing-discount-code" name="discountCode" maxlength="32" autocomplete="off" placeholder="Enter code before checkout"></label>':''}${previewNote}<button type="button" class="button ${id==='growth'?'button-accent':'button-light'}" data-action="checkout-plan" data-plan="${id}" ${available?'':'disabled'}>${h(label)}</button></article>`;
   }).join('');
   const recovery = billing.enabled && billing.mode==='live' && isBuyer && !active
