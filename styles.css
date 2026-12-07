@@ -1220,3 +1220,14 @@ body:has(.nova:not(.hidden)){background:#111b34!important;color:#f5f6ff!importan
  height:0!important;
  background:transparent!important;
 }
+
+/* SINGLE SIDEBAR — remove duplicate icon-only rail, keep primary navigation */
+.application .sidebar{width:272px!important;min-width:272px!important;max-width:272px!important;display:flex!important;flex-direction:column!important;overflow:hidden!important;background:#1a2644!important}
+.application .nova-app-rail{display:none!important}
+.application .nova-app-sidebar-main{width:100%!important;min-width:0!important;flex:1 1 auto!important;box-sizing:border-box!important;display:flex!important;flex-direction:column!important;overflow:hidden!important}
+.application .nova-app-sidebar-main .app-nav{flex:1 1 auto!important;min-height:0!important;overflow-y:auto!important;overflow-x:hidden!important;scrollbar-width:none!important;-ms-overflow-style:none!important}
+.application .nova-app-sidebar-main .app-nav::-webkit-scrollbar,
+.application .sidebar::-webkit-scrollbar,
+.application .nova-app-sidebar-main::-webkit-scrollbar{width:0!important;height:0!important;display:none!important}
+.application .nova-app-sidebar-main .sidebar-bottom{flex-shrink:0!important}
+@media(max-width:900px){.application .sidebar{display:none!important}}
