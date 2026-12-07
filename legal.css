@@ -7,3 +7,40 @@
 .content-layout{display:grid;grid-template-columns:230px minmax(0,1fr);gap:30px;align-items:start;margin-top:-26px;margin-bottom:78px}.sidebar,.paper{border-radius:19px;background:#fff;border:1px solid var(--line);box-shadow:0 10px 40px #0e2a440a}.sidebar{padding:21px;position:sticky;top:15px;display:flex;flex-direction:column;gap:13px}.sidebar strong{font-size:12px;color:#6c7b91;text-transform:uppercase;letter-spacing:1px;margin-bottom:4px}.sidebar a{text-decoration:none;font-weight:700;font-size:14px;color:#1d4051}.sidebar a:hover{color:#038667}.paper{padding:clamp(24px,4.7vw,56px)}.paper section{padding:0 0 23px;margin:0 0 28px;border-bottom:1px solid #e8eef3}.paper section:last-child{margin-bottom:0;border-bottom:0;padding-bottom:0}.paper h2{font:800 clamp(19px,2.3vw,24px)/1.35 'Manrope',sans-serif;letter-spacing:-.6px;margin:0 0 12px;color:#10283d}.paper p{margin:8px 0 14px;font-size:15px;line-height:1.88;color:#3b5368}.paper ul{padding-left:23px;margin:9px 0}.paper li{padding:3px 0;font-size:15px;line-height:1.8;color:#3b5368}.paper strong{color:#0c293e}.paper a{overflow-wrap:anywhere}.info-section{border:1px solid #cde9d9!important;background:#f1fbf5;border-radius:14px;padding:22px!important;margin-top:20px!important}.info-section h2{color:#08634c}.info-section p:last-child{margin-bottom:0}.contact-hero{display:flex;gap:22px}.contact-icon{width:68px;height:68px;border-radius:16px;background:#d9f8e7;color:#126c55;font-size:35px;display:grid;place-items:center;flex-shrink:0}.contact-email{font-size:22px;font-weight:800;overflow-wrap:anywhere}.small-print{font-size:13px!important}.email-button{margin-top:7px}.footer{background:var(--dark);color:#9eb2c7;padding:40px 0}.foot-inner{display:flex;align-items:center;justify-content:space-between;gap:30px}.foot-inner p{font-size:13px;max-width:340px}.footer nav{display:flex;gap:14px 22px;align-items:center;flex-wrap:wrap;justify-content:flex-end}.footer nav a{color:#b8cddd;font-size:13px;text-decoration:none}.footer nav a:hover{color:var(--mint)}
 @media(max-width:880px){.bar-inner{gap:16px}.topbar nav{gap:13px}.header-action{display:none}.content-layout{grid-template-columns:1fr;gap:15px}.sidebar{position:static;flex-direction:row;align-items:center;flex-wrap:wrap}.sidebar strong{width:100%}}
 @media(max-width:580px){.bar-inner{flex-wrap:wrap;justify-content:center;padding:14px 0}.topbar nav{width:100%;justify-content:center;gap:12px 20px}.intro{padding:42px 0 57px}.paper{padding:20px}.contact-hero{flex-direction:column}.contact-email{font-size:19px}.foot-inner{flex-direction:column;align-items:flex-start}.footer nav{justify-content:flex-start}}
+
+
+/* LEADPILOT LEGAL GLASS — match the product's frosted 3D visual language */
+:root{--dark:#35363d;--dark2:#454049;--mint:#e2d9f6;--text:#302d3b;--muted:#706d7c;--line:#ffffffc2;--bg:#e9e3e8}
+html{scroll-padding-top:90px}
+body{background:radial-gradient(ellipse 36% 33% at 5% 0%,#f2d6bf,transparent 76%),radial-gradient(ellipse 38% 28% at 93% 25%,#d0ccf4,transparent 78%),radial-gradient(ellipse 32% 33% at 71% 100%,#b9e2df,transparent 80%),linear-gradient(145deg,#e6e0df,#dfdce7);color:#302d38}
+a{color:#5a4a9c}a:hover{color:#3f317d}a:focus-visible{outline-color:#9785cf}
+.topbar{background:rgba(44,44,51,.78);border-bottom:1px solid #ffffff4f;backdrop-filter:blur(29px);-webkit-backdrop-filter:blur(29px);box-shadow:0 9px 25px #17142124}
+.brand{color:#fffaf6;text-shadow:0 4px 14px #13101949}.brand span:last-child{color:#e7d7fb}
+.mark{color:#f4e9f7;background:linear-gradient(145deg,#34313a,#61556d);border:1px solid #ffffff61;box-shadow:0 5px 14px #130f243c;border-radius:12px}
+.topbar nav a{color:#f1e9ed}.topbar nav a:hover{color:white}
+.header-action,.email-button{background:linear-gradient(135deg,#fcf6eb,#e3dcf6);color:#332d43;border:1px solid #fff;border-radius:30px;box-shadow:0 9px 21px #1f1b2933}
+.header-action:hover,.email-button:hover{background:white;color:#343047;transform:translateY(-2px)}
+.intro{background:radial-gradient(ellipse 36% 42% at 9% -7%,#eec2a4ba,transparent 76%),radial-gradient(ellipse 34% 40% at 85% 9%,#c1b6f3a1,transparent 76%),linear-gradient(130deg,#38373f,#41414b);padding:78px 0 91px;border-bottom:1px solid #ffffff30}
+.intro .eyebrow{color:#e4d1f7;background:#ffffff1f;border:1px solid #ffffff45;border-radius:99px;padding:8px 13px;display:inline-block}
+.intro h1{font-size:clamp(40px,5.6vw,62px);letter-spacing:-2.6px;text-shadow:0 12px 27px #10101769}
+.intro p{color:#f0e6e7}.updated{color:#e4d8e4}
+.content-layout{grid-template-columns:245px minmax(0,1fr);gap:24px;margin-top:-35px;margin-bottom:85px}
+.sidebar,.paper{background:linear-gradient(145deg,rgba(255,250,241,.85),rgba(228,223,243,.84));border:1px solid rgba(255,255,255,.91);border-radius:27px;box-shadow:0 25px 60px #2a23363b,inset 0 1px #fff;backdrop-filter:blur(33px);-webkit-backdrop-filter:blur(33px)}
+.sidebar{padding:25px;top:24px;gap:15px}
+.sidebar strong{color:#716a7b}
+.sidebar a{color:#4c4858;padding:8px 10px;border-radius:12px;transition:transform .2s,background .2s,color .2s}
+.sidebar a:hover{background:#ffffffb8;color:#60509b;transform:translateX(3px)}
+.paper{padding:clamp(26px,4.9vw,62px)}
+.paper section{border-bottom-color:#8a849c35}
+.paper h2{color:#2d2836;text-shadow:0 2px #fff8}
+.paper p,.paper li{color:#5f5b6a}
+.paper strong{color:#332c3f}
+.info-section{border:1px solid #fffd!important;background:linear-gradient(135deg,#f8f0e5c9,#e1dbf5ce);box-shadow:0 8px 19px #61537124;border-radius:19px}
+.info-section h2{color:#5c4e8e}
+.contact-hero{gap:25px}.contact-icon{background:linear-gradient(135deg,#fdf7ef,#ded9f4);color:#6856a4;border:1px solid #fff;border-radius:19px;box-shadow:0 9px 24px #5e538b32}
+.contact-email{color:#574898}
+.footer{background:rgba(41,40,48,.92);border-top:1px solid #ffffff3d;color:#ded5dd;backdrop-filter:blur(20px)}
+.footer nav a{color:#ede2ea}.footer nav a:hover{color:white}
+@media(max-width:880px){.content-layout{grid-template-columns:1fr;gap:16px}.sidebar{position:static;flex-direction:row;flex-wrap:wrap}.sidebar a{padding:7px 9px}}
+@media(max-width:580px){.intro{padding:51px 0 65px}.paper{padding:23px;border-radius:21px}.sidebar{border-radius:21px;padding:17px}.content-layout{margin-top:-26px}.topbar nav a{font-size:12px}.header-action{display:none}}
+@media(prefers-reduced-motion:reduce){.sidebar a,.header-action,.email-button{transition:none!important}}
