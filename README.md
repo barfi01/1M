@@ -27,3 +27,18 @@ LeadPilot AI is a live SaaS pilot for small home-service businesses. It includes
 
 ## License
 Private project work; no license grant implied.
+
+## Paddle recurring subscription billing
+
+The Billing page and backend integrate Paddle hosted checkout, server-created transactions, signed workspace checkout metadata, verified subscription webhooks, and a customer billing portal. **No real money can be charged before a merchant connects approved Paddle credentials and prices in Vercel.**
+
+1. Create and verify a Paddle merchant account (business approval and payout eligibility are decided by Paddle). Use Paddle Sandbox first.
+2. Create monthly recurring USD prices for Starter ($99), Growth ($299), Agency ($999). Set up your approved website as the default payment link.
+3. In Vercel → LeadPilot AI → Settings → Environment Variables, configure: `PADDLE_ENVIRONMENT` (`sandbox` or `live`), `PADDLE_API_KEY`, `PADDLE_CLIENT_TOKEN`, `PADDLE_WEBHOOK_SECRET`, `PADDLE_PRICE_STARTER`, and optionally `PADDLE_PRICE_GROWTH` and `PADDLE_PRICE_AGENCY`. Use encrypted provider credentials; never post them to GitHub or ChatGPT.
+4. In Paddle Events → Notifications, add `https://leadpilot-ai-lac-chi.vercel.app/api/paddle-webhook` and enable subscription lifecycle events (created, activated, updated, trialing, past_due, paused, canceled). Enable webhook retries.
+5. Redeploy Vercel after setting the variables. Use a sandbox card to test checkout, webhook status updates, invoice portal and cancellation. After Paddle authorizes your business and domain, switch credentials and price IDs to live.
+6. Publish a privacy policy, terms, business contact and refund policy before charging real customers. Have a payment compliance and security review.
+
+The Billing page displays "Not available yet" until configuration is complete, and does not fabricate purchase success. Paid subscription state is set only by Paddle's verified signed webhooks. LeadPilot remains an **early-access pilot**; paid-only feature gates are not enabled until entitlement and billing lifecycle tests are complete.
+
+Tests: `npm test` and `npm run check`.
