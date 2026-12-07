@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-label="Orbiqra">
+<defs><linearGradient id="g" x1="6" y1="4" x2="56" y2="60" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#5EE8FF"/><stop offset=".5" stop-color="#4777FF"/><stop offset="1" stop-color="#9C69FF"/></linearGradient></defs>
+<circle cx="30" cy="30" r="21" stroke="url(#g)" stroke-width="10.5" fill="none"/>
+<path d="M37 40 54 56" stroke="#FFD66B" stroke-width="10.5" stroke-linecap="round"/>
+</svg>
