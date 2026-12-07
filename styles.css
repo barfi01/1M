@@ -888,3 +888,203 @@ body:has(.nova:not(.hidden)){background:#0b2632!important;color:#eff7fa!importan
 
 /* ORBIQRA — responsive custom orbital Q brandmark */
 .orbiqra-symbol{width:100%;height:100%;display:block;overflow:visible}.nova-brand-mark{width:40px;height:40px;border:0!important;transform:none!important;padding:2px}.nova-brand-mark .orbiqra-symbol{filter:drop-shadow(0 0 5px #75d7ee38)}.nova-logo-ai{display:none}.nova-screen-brand{border:none!important;padding:2px}.nova-app-rail-logo{border:1px solid #79bacb70!important;padding:7px}.logo-icon{padding:6px!important}.logo-icon .orbiqra-symbol{display:block}.auth-view .logo-ai,.application .logo-ai{display:none}
+
+/* ORBIQRA • PURPLE / RED / YELLOW  —  primary 2026 palette */
+:root{--oq-purple:#7537ed;--oq-purple-deep:#4b19b7;--oq-purple-ink:#1b0c32;--oq-red:#ff4b61;--oq-yellow:#ffd44a;--oq-lilac:#eee5ff;--oq-mist:#faf7ff;--oq-ink:#24133f;--lp-blue:#7537ed;--lp-blue-deep:#4b19b7;--lp-red:#ff4b61;--lp-yellow:#ffd44a}
+body:has(.nova:not(.hidden)){background:#1b0c32!important;color:#f9f4ff!important}
+.website.nova{background:#1b0c32!important;color:#f9f4ff!important}
+.nova-ambient-a{background:#853afe!important;opacity:.47!important}
+.nova-ambient-b{background:#ff4b61!important;opacity:.18!important}
+.nova-header{background:rgba(25,10,49,.77)!important;border-bottom-color:#b58bf42b!important}
+.nova-logo{color:#fff7fe!important}
+.nova-brand-mark .orbiqra-symbol{filter:drop-shadow(0 0 9px #b66dff77)!important}
+.nova-nav a,.nova-signin{color:#e8d8ff!important}
+.nova-nav a:hover,.nova-signin:hover{color:#ffd44a!important}
+.nova-nav-cta,.nova-primary{background:#ffd44a!important;color:#261038!important;border-color:#ffd44a!important;box-shadow:0 15px 40px #ffbe351e!important}
+.nova-nav-cta:hover,.nova-primary:hover{background:#ffe678!important;border-color:#ffe678!important;box-shadow:0 14px 35px #ffbe3550!important}
+.nova-overline,.nova-kicker{color:#e5c7ff!important}
+.nova-pulse{background:#ff4b61!important;box-shadow:0 0 0 6px #ff4b6128!important}
+.nova-hero h1{color:#fff8ff!important}
+.nova-hero h1 em{background:linear-gradient(105deg,#ffd44a 3%,#ff6677 40%,#c89aff 90%)!important;-webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent!important}
+.nova-hero-intro>p{color:#deccf0!important}
+.nova-secondary{color:#f6dfff!important}
+.nova-device-beam{background:radial-gradient(ellipse,#9a4fff8a 0%,#ff4b6133 42%,transparent 73%)!important}
+.nova-orbit{border-color:#ffcfed38!important}
+.nova-screen{background:#230c49!important;border-color:#af7cfa99!important;box-shadow:0 58px 85px #0c0324bb,0 12px 0 #12052b,0 0 100px #973dff35!important}
+.nova-screen-sidebar{background:#1a093a!important;border-color:#c49bfd30!important;color:#c9a6fd!important}
+.nova-screen-brand{color:#ffe484!important}
+.nova-screen-sidebar .nova-screen-nav-active{background:#7537ed!important;border-color:#b18afa!important;color:#fff!important}
+.nova-screen-main{background:#230d49!important}
+.nova-screen-bar{border-color:#d2abff27!important;color:#c4a2f2!important}
+.nova-screen-bar b{color:#f8eaff!important}
+.nova-screen-profile{border-color:#dcb9ff70!important;color:#fff!important;background:#6932aa!important}
+.nova-screen-head>span{color:#d2b6f7!important}
+.nova-screen-head h2{color:#fff5ff!important}
+.nova-screen-head h2 span{color:#ffd44a!important}
+.nova-screen-head p{color:#d0b6e9!important}
+.nova-screen-metrics>div{background:#3a1a70!important;border-color:#8b61c45c!important}
+.nova-screen-metrics>div:nth-child(2){background:#5b214f!important;border-color:#ff68814d!important}
+.nova-screen-metrics>div:nth-child(3){background:#5c3980!important;border-color:#ffd44a40!important}
+.nova-screen-metrics small{color:#e6cffd!important}
+.nova-screen-metrics strong{color:#fff9ff!important}
+.nova-screen-metrics span{color:#cbaaf7!important}
+.nova-screen-metrics .nova-screen-up{color:#ffd44a!important}
+.nova-screen-section-head{color:#fff7ff!important}
+.nova-screen-section-head>span{color:#eedcff!important;border-color:#b784f46b!important}
+.nova-screen-columns>div{background:#1a093a!important;border-color:#b28bff38!important}
+.nova-screen-columns>div>small{color:#f8b9fe!important}
+.nova-screen-columns>div:nth-child(2)>small{color:#ffadbc!important}
+.nova-screen-columns>div:nth-child(3)>small{color:#ffe18b!important}
+.nova-screen-columns article{background:#3b1d69!important;border-color:#ab83eb40!important}
+.nova-screen-columns article label{color:#f3b5ed!important}
+.nova-screen-columns article strong{color:#fff7ff!important}
+.nova-screen-columns article span{color:#c9a6e7!important}
+.nova-float{background:#fff7fcf5!important;color:#38174e!important;border-color:#e5bfff!important;box-shadow:0 25px 60px #100328a8!important}
+.nova-float-glyph{background:#ff4b61!important;color:#fff!important}
+.nova-float-circle{background:#7537ed!important;color:#fff!important}
+.nova-float small{color:#795f83!important}
+.nova-preview-disclaimer,.nova-scroll-cue{color:#c4a0ea!important}
+.nova-scroll-cue i{background:linear-gradient(#ffd44a,transparent)!important}
+.nova-proof{background:#ffd44a!important;color:#29113d!important}
+.nova-proof-inner>span{color:#672968!important}
+.nova-proof-inner>div>span{color:#8c5377!important}
+.nova-proof-inner>div b{color:#351246!important}
+.nova-proof-inner i{color:#ab6585!important}
+.nova-section,.nova-faq{background:#faf7ff!important;color:#2b1648!important}
+.nova-section-heading h2,.nova-faq h2{color:#26133f!important}
+.nova-section-heading h2 em,.nova-faq h2 em{color:#7537ed!important}
+.nova-section-heading p,.nova-faq-heading p{color:#796c8b!important}
+.nova-section .nova-kicker,.nova-pricing .nova-kicker,.nova-faq .nova-kicker{color:#7a36ca!important}
+.nova-feature-primary{background:#eadbff!important}
+.nova-feature-secondary{background:linear-gradient(135deg,#5e2ac0,#912fb2)!important}
+.nova-feature-label{color:#6a3b9d!important}
+.nova-feature-secondary .nova-feature-label{color:#f4c9ff!important}
+.nova-feature-visual-card{border-color:#eedaff!important;box-shadow:15px 18px 0 #d7bcfb,0 25px 45px #5c2a951d!important}
+.nova-feature-visual-card>small,.nova-feature-visual-item small{color:#876f9f!important}
+.nova-feature-visual-card>strong,.nova-feature-visual-item{color:#351851!important}
+.nova-feature-visual-item{border-color:#ede2fa!important}
+.nova-feature-visual-item b{color:#612bbe!important;background:#efe5ff!important}
+.nova-feature-avatar{color:#6a28c4!important;background:#efe5ff!important}
+.nova-feature-avatar.purple{color:#d5325a!important;background:#ffe2e9!important}
+.nova-feature-avatar.green{color:#916300!important;background:#fff0b5!important}
+.nova-feature-copy h3,.nova-mini-grid h3{color:#2d164b!important}
+.nova-feature-copy p,.nova-mini-grid p{color:#786588!important}
+.nova-feature-secondary .nova-feature-copy h3{color:white!important}
+.nova-feature-secondary .nova-feature-copy p{color:#f3d8ff!important}
+.nova-track{background:#3a1871!important;border-color:#bc8aff55!important}
+.nova-track span{background:linear-gradient(90deg,#ff4b61,#ffd44a)!important}
+.nova-track b{background:#fff4c1!important}
+.nova-mini-grid article{border-color:#eee1fa!important;background:#fff!important}
+.nova-mini-ico{color:#ff4b61!important}
+.nova-mini-grid small{color:#8f63bc!important}
+.nova-workflow{background:#241045!important}
+.nova-workflow:before{border-color:#efb9ff35!important;box-shadow:0 0 0 70px #d796fd0d,0 0 0 140px #c883ff0a!important}
+.nova-workflow .nova-kicker{color:#dabdff!important}
+.nova-workflow-heading h2 em{color:#ffd44a!important}
+.nova-workflow-heading>p,.nova-steps p{color:#d0b7e6!important}
+.nova-steps{border-color:#c18ff73d!important}
+.nova-steps>div{border-color:#c18ff73d!important}
+.nova-steps>div>span{color:#ffbc9f!important}
+.nova-steps i{color:#ffd44a!important}
+.nova-pricing{background:#f4eaff!important}
+.nova-plan{background:#fffaff!important;color:#30174e!important;border-color:#e5cffb!important}
+.nova-plan-featured{background:linear-gradient(155deg,#5425b0,#852cc1)!important;color:#fff!important;border-color:#b977f9!important;box-shadow:0 22px 55px #5d29bc3d!important}
+.nova-plan-meta{color:#8051ad!important}
+.nova-plan-featured .nova-plan-meta{color:#e7cafa!important}
+.nova-plan-status{border-color:#d8bbf4!important}
+.nova-plan-status.live{color:#ac2450!important;border-color:#ff8fab!important}
+.nova-plan p{color:#7e6d91!important}
+.nova-plan-featured p{color:#f0d9ff!important}
+.nova-plan-price small{color:#9279a7!important}
+.nova-plan-featured .nova-plan-price small{color:#efcef8!important}
+.nova-plan-line{background:#ebddfb!important}
+.nova-plan-featured .nova-plan-line{background:#ebceff50!important}
+.nova-plan li{color:#654b7f!important}
+.nova-plan li:before{color:#ff4b61!important}
+.nova-plan-featured li{color:#ffeaff!important}
+.nova-plan-featured li:before{color:#ffd44a!important}
+.nova-plan-button{background:#ffd44a!important;color:#331344!important}
+.nova-plan-featured .nova-plan-button{background:#fff5b8!important;color:#41145b!important}
+.nova-pricing-note{color:#857295!important}
+.nova-faq-items details{border-color:#e6d5f7!important}
+.nova-faq-items summary{color:#32174c!important}
+.nova-faq-items summary span{color:#ec4367!important}
+.nova-faq-items details>p{color:#7c6891!important}
+.nova-cta{background:#1c0b37!important}
+.nova-cta-glow{background:#932cff55!important}
+.nova-cta h2 em{color:#ffd44a!important}
+.nova-cta p{color:#e7d2f8!important}
+.nova-footer{background:#140725!important;color:#d1b9eb!important}
+.nova-footer-main p{color:#b29acf!important}
+.nova-footer-main nav a{color:#e3d0f4!important}
+.nova-footer-bottom{border-color:#e1aeff33!important}
+.application{background:#f6f0ff!important;color:#311850!important}
+.application .sidebar{background:#f1e9ff!important;border-right-color:#e0cff7!important}
+.application .nova-app-rail{background:#29104f!important;border-color:#472172!important;color:#d7b6fa!important}
+.application .nova-app-rail>a{color:#d8b4ff!important}
+.application .nova-app-rail>a:hover,.application .nova-app-rail a[href="#/app/overview"]:not(.nova-app-rail-logo){background:#7537ed!important;color:white!important}
+.application .nova-app-rail .nova-app-rail-logo{border-color:#ffd44a!important}
+.application .nova-app-sidebar-main{background:#f7f2ff!important}
+.application .nova-app-sidebar-main>.logo{color:#371654!important}
+.application .nova-app-sidebar-main .logo-icon{background:#7537ed!important;border-color:#7537ed!important}
+.application .nova-app-sidebar-main .workspace-card{background:#efe4ff!important;border-color:#e1cdf9!important;color:#422265!important}
+.application .nova-app-sidebar-main .workspace-avatar{background:#ff4b61!important;color:#fff!important}
+.application .nova-app-sidebar-main .workspace-label{color:#826ba2!important}
+.application .nova-app-sidebar-main .sidebar-design-head,.application .nova-nav-group-title{color:#886ba9!important}
+.application .nova-app-sidebar-main .sidebar-theme-toggle{background:#efe4ff!important;border-color:#e1cff5!important}
+.application .nova-app-sidebar-main .sidebar-theme-toggle:after{background:#7537ed!important}
+.application .nova-app-sidebar-main .nav-link{color:#472669!important}
+.application .nova-app-sidebar-main .nav-link .navicon{color:#8b53bf!important}
+.application .nova-app-sidebar-main .nav-link:hover:not(.active){background:#e9d9ff!important;color:#5722ae!important}
+.application .nova-app-sidebar-main .nav-link.active{background:linear-gradient(110deg,#7537ed,#a148e9)!important;color:#fff!important;box-shadow:0 7px 15px #6d29bb35!important}
+.application .nova-app-sidebar-main .sidebar-bottom{border-color:#e5d7f7!important}
+.application .app-column,.application .app-content{background:#f6f0ff!important}
+.application .nova-app-topbar,.application .app-page-head{border-color:#e4d6f5!important}
+.application .nova-topbar-location,.application .app-page-head h1{color:#341550!important}
+.application .nova-topbar-location i{color:#af97cb!important}
+.application .nova-topbar-status{color:#b24873!important}
+.application .nova-topbar-status i{background:#ff4b61!important;box-shadow:0 0 0 4px #ff4b611e!important}
+.application .app-breadcrumb{color:#987bb5!important}
+.application .app-page-head p{color:#7f689b!important}
+.application .app-head-actions .button-accent,.application .button-accent{background:#7537ed!important;border-color:#7537ed!important;color:#fff!important;box-shadow:0 8px 22px #7537ed2e!important}
+.application .app-head-actions .button-accent:hover,.application .button-accent:hover{background:#5c25c6!important}
+.application .stat-panel,.application .panel,.application .stage,.application .billing-plan{background:#fffaff!important;border-color:#e5d7fa!important;box-shadow:0 13px 30px #7236b10e!important}
+.application .stat-panel strong,.application .panel-title,.application .billing-plan .billing-price{color:#37195a!important}
+.application .stat-icon.lp-icon-3d{background:#f0e6ff!important;border-color:#dec8fb!important;color:#7537ed!important}
+.application .stat-panel:nth-child(2) .stat-icon.lp-icon-3d{background:#ffe6eb!important;border-color:#ffc6d2!important;color:#ff4b61!important}
+.application .stat-panel:nth-child(3) .stat-icon.lp-icon-3d{background:#fff2be!important;border-color:#ffe49a!important;color:#b88100!important}
+.application .data-table thead{background:#f0e6ff!important}
+.application .data-table th{color:#805aa7!important}
+.application .data-table td{border-color:#eee4fb!important}
+.application .pipeline-card{border-color:#e4d8f5!important}
+.application .button-dark{background:#3b1768!important}
+.application .button-light{border-color:#dfcafa!important;color:#692cbe!important;background:#fff!important}
+.application.workspace-dark,.application.workspace-dark .app-column,.application.workspace-dark .app-content{background:#160a2c!important}
+.application.workspace-dark .nova-app-sidebar-main,.application.workspace-dark .sidebar{background:#221039!important;border-color:#402057!important}
+.application.workspace-dark .nova-app-sidebar-main .workspace-card{background:#37184f!important;border-color:#5e2d7f!important}
+.application.workspace-dark .nova-app-sidebar-main .nav-link.active{background:#7537ed!important}
+.application.workspace-dark .nova-app-sidebar-main .nav-link:hover:not(.active){background:#3c2058!important}
+.application.workspace-dark .stat-panel,.application.workspace-dark .panel,.application.workspace-dark .stage,.application.workspace-dark .billing-plan{background:#2a153f!important;border-color:#54316d!important}
+.application.workspace-dark .nova-app-topbar,.application.workspace-dark .app-page-head{border-color:#50306a!important}
+.application.workspace-dark .app-page-head h1{color:#fff4ff!important}
+.auth-view{background:radial-gradient(ellipse 60% 75% at 0% 20%,#8b36df66,transparent 75%),radial-gradient(ellipse 40% 40% at 100% 90%,#ff4b6130,transparent 75%),#1b0c32!important;color:#fff6ff!important}
+.auth-view .auth-top{background:#291041a8!important}
+.auth-view .auth-top .logo-icon{background:#7537ed!important;border-color:#ab79ef!important}
+.auth-view .auth-top .logo-ai{color:#ffd44a!important}
+.auth-view .auth-home{color:#e9cfff!important}
+.auth-view .auth-intro .eyebrow{color:#ffd44a!important}
+.auth-view .auth-intro h1{color:#fff5ff!important}
+.auth-view .auth-intro .text-accent{color:#ff9cba!important}
+.auth-view .auth-intro p{color:#dfc4f5!important}
+.auth-view .auth-art{background:linear-gradient(135deg,#7537ed,#35115e)!important;border-color:#ba7df05c!important;box-shadow:0 25px 60px #16032d88!important}
+.auth-view .auth-art:before{background:#ff4b61!important}
+.auth-view .auth-art:after{background:#ffd44a!important}
+.auth-view .auth-card{background:#fff9ff!important;color:#34174e!important;border-color:#e7cbff!important;box-shadow:0 40px 95px #18052a8a!important}
+.auth-view .auth-card h2{color:#351450!important}
+.auth-view .auth-card .description,.auth-view .auth-card .field{color:#775b91!important}
+.auth-view .auth-card .field input{border-color:#e3cdf9!important;color:#35164d!important}
+.auth-view .auth-card .field input:focus{border-color:#7537ed!important;box-shadow:0 0 0 4px #7537ed20!important}
+.auth-view .auth-card .button-accent{background:#7537ed!important;border-color:#7537ed!important}
+.auth-view .auth-card .info-box{background:#f4eaff!important;color:#6d4497!important;border-color:#e5d2fa!important}
+.auth-view .auth-switch a,.auth-view .auth-card a{color:#6c2ac0!important}
+@media(max-width:790px){.application .mobile-app-header,.application .mobile-app-menu{background:#f6f0ff!important;color:#2c144a!important}.application .mobile-app-menu a.active{background:#7537ed!important;color:#fff!important}}
