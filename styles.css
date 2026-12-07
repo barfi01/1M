@@ -1202,3 +1202,21 @@ body:has(.nova:not(.hidden)){background:#111b34!important;color:#f5f6ff!importan
 /* Replace legacy standalone diagonal arrow with official Orbiqra mark */
 .auth-view .auth-art .auth-art-brand{width:80px!important;height:80px!important;display:flex!important;align-items:center!important;justify-content:center!important;position:relative;z-index:2}
 .auth-view .auth-art .auth-art-brand svg{width:80px!important;height:80px!important;display:block!important;filter:drop-shadow(0 8px 13px #15295c88)}
+
+/* Invisible scrollbar for Orbiqra sidebar; retain wheel, touch and keyboard scrolling */
+.application .sidebar,
+.application .nova-app-sidebar-main,
+.application .app-nav,
+.application .mobile-app-menu{
+ scrollbar-width:none!important;
+ -ms-overflow-style:none!important;
+}
+.application .sidebar::-webkit-scrollbar,
+.application .nova-app-sidebar-main::-webkit-scrollbar,
+.application .app-nav::-webkit-scrollbar,
+.application .mobile-app-menu::-webkit-scrollbar{
+ display:none!important;
+ width:0!important;
+ height:0!important;
+ background:transparent!important;
+}
