@@ -1198,3 +1198,7 @@ body:has(.nova:not(.hidden)){background:#111b34!important;color:#f5f6ff!importan
 .application .nova-app-rail .nova-app-rail-logo{display:flex!important;align-items:center!important;justify-content:center!important;padding:5px!important;width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;border:1px solid #748dbf66!important;border-radius:12px!important;background:#192f4d!important}
 .application .nova-app-rail .nova-app-rail-logo svg{width:100%!important;height:100%!important}
 @media(max-width:480px){.application .mobile-app-header .logo .orbiqra-wordmark{font-size:19px!important}.application .mobile-app-header .logo-icon{flex-basis:34px!important;min-width:34px!important;width:34px!important;height:34px!important;min-height:34px!important}}
+
+/* Replace legacy standalone diagonal arrow with official Orbiqra mark */
+.auth-view .auth-art .auth-art-brand{width:80px!important;height:80px!important;display:flex!important;align-items:center!important;justify-content:center!important;position:relative;z-index:2}
+.auth-view .auth-art .auth-art-brand svg{width:80px!important;height:80px!important;display:block!important;filter:drop-shadow(0 8px 13px #15295c88)}
