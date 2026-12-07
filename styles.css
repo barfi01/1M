@@ -1153,3 +1153,37 @@ body:has(.nova:not(.hidden)){background:#111b34!important;color:#f5f6ff!importan
  .website.nova .nova-float small{font-size:8px!important}
  .website.nova .nova-preview-disclaimer{font-size:9px!important}
 }
+
+/* ORBIQRA AUTOMATION STUDIO — functional SaaS workspace */
+.ai-workspace{display:flex;flex-direction:column;gap:20px;max-width:1360px;margin:0 auto}
+.ai-banner{position:relative;overflow:hidden;padding:32px 34px;border:1px solid #667ab9;border-radius:18px;background:radial-gradient(ellipse 55% 120% at 94% 0%,#8561d470,transparent 72%),linear-gradient(130deg,#253e76,#302b64);color:#fff}
+.ai-banner:after{content:'✦';position:absolute;right:34px;top:16px;font-size:85px;color:#ffffff10;pointer-events:none}
+.ai-kicker{display:block;color:#ffd66b;font-size:11px;font-weight:800;letter-spacing:.16em;margin-bottom:16px}
+.ai-banner h2{font-family:Manrope,sans-serif!important;font-size:clamp(27px,3.2vw,41px)!important;letter-spacing:-.05em!important;margin:0 0 12px!important;color:#fff!important}
+.ai-banner p{color:#dce4ff!important;max-width:680px;font-size:14px;line-height:1.7;margin:0}
+.ai-banner-foot{display:flex;gap:24px;flex-wrap:wrap;font-size:11px;color:#f6eaff;margin-top:23px}
+.ai-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.ai-metric{background:#263859;border:1px solid #6179a1;border-radius:13px;padding:20px 19px;min-height:116px;display:flex;flex-direction:column;gap:11px}
+.ai-metric:nth-child(2){background:#3b3367}.ai-metric:nth-child(3){background:#403352}
+.ai-metric small{font-size:12px;color:#cbd7f4}.ai-metric strong{font-family:Manrope,sans-serif;font-size:31px;letter-spacing:-.04em;color:#fff}
+.ai-columns{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+.ai-panel{padding:25px!important;min-height:265px}
+.ai-lead-row{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid #ffffff23;padding:13px 0}
+.ai-lead-row strong,.ai-action strong{color:#f6f7ff!important;font-size:14px}
+.ai-lead-row small{display:block;margin-top:5px;color:#b3c3e2;font-size:11px}
+.ai-score{font-size:13px;font-weight:800;color:#ffd66b;border:1px solid #e4bc695a;background:#a6773126;padding:8px 10px;border-radius:9px;white-space:nowrap}
+.ai-action{display:flex;align-items:center;justify-content:space-between;gap:14px;border-bottom:1px solid #ffffff23;padding:15px 0}
+.ai-action>div{min-width:0}.ai-action p,.ai-muted{font-size:12px!important;color:#b8c8e4!important;line-height:1.65;margin:5px 0 0}
+.ai-action button{font-size:11px!important;flex:none;min-height:35px!important}
+.ai-compose{padding:27px!important}
+.ai-optional{border:1px solid #ab96ff88;border-radius:18px;padding:8px 12px;color:#c6b9ff;font-size:10px;white-space:nowrap;font-weight:800}
+.ai-compose .field{display:flex;flex-direction:column;gap:10px;font-size:14px;color:#dce8ff;margin-top:18px}
+.ai-compose textarea{display:block;width:100%;min-height:115px;resize:vertical;background:#192740;border:1px solid #6880b0;border-radius:10px;color:#fff;padding:15px;line-height:1.65}
+.ai-compose textarea::placeholder{color:#98a9c8}
+.ai-compose textarea:focus{outline:2px solid #9b8cfc;outline-offset:1px}
+.ai-form-footer{margin-top:14px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.ai-form-footer small{font-size:11px;max-width:530px;line-height:1.6;color:#bbcbeb}
+.ai-result{white-space:pre-wrap;overflow-wrap:anywhere;background:#172842;border:1px solid #7085b2;border-radius:12px;margin-top:19px;padding:20px;font-size:14px;line-height:1.8;color:#f3f7ff}
+.ai-privacy{margin:0;font-size:11px;line-height:1.75;color:#b7c4df}
+@media(max-width:1060px){.ai-columns{grid-template-columns:1fr}.ai-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:570px){.ai-banner{padding:25px 18px}.ai-banner:after{font-size:50px}.ai-metrics{gap:9px}.ai-metric{padding:15px 12px;min-height:105px}.ai-metric strong{font-size:26px}.ai-metric small{font-size:11px}.ai-panel,.ai-compose{padding:17px!important}.ai-action{align-items:flex-start;flex-direction:column}.ai-form-footer{align-items:stretch}.ai-form-footer button{width:100%}}
