@@ -1627,3 +1627,53 @@ html::-webkit-scrollbar,body::-webkit-scrollbar,
 .application .orbiqra-desktop-topbar-left{min-width:0!important;overflow:hidden!important;text-overflow:ellipsis!important}
 .application .app-page-head h1{word-break:normal!important;overflow-wrap:normal!important}
 @media(min-width:901px){.application #orbiqra-collapsible-sidebar.orbiqra-expanded{width:266px!important;min-width:266px!important;max-width:266px!important;flex-basis:266px!important}}
+
+
+/* ORBIQRA OUTLINE 3D ICON SYSTEM — no filled icon glyphs */
+.application #orbiqra-collapsible-sidebar .orbiqra-collapsed-rail>a{
+ background:#243755!important;
+ border:1px solid #5877a2!important;
+ box-shadow:0 4px 0 #0c1830,0 10px 17px #080e2059!important;
+ transform:translateY(0)!important;
+ transition:transform .18s ease,box-shadow .18s ease,background-color .18s ease!important;
+}
+.application #orbiqra-collapsible-sidebar .orbiqra-collapsed-rail>a:hover,
+.application #orbiqra-collapsible-sidebar .orbiqra-collapsed-rail>a:focus-visible{
+ background:#304d91!important;
+ transform:translateY(-3px)!important;
+ box-shadow:0 7px 0 #0c1830,0 13px 20px #080e206d!important;
+}
+.application #orbiqra-collapsible-sidebar .orbiqra-collapsed-rail .oq-rail-outline{
+ display:block!important;
+ width:25px!important;height:25px!important;
+ fill:none!important;
+ stroke:#c4dcff!important;stroke-width:1.8!important;
+ filter:drop-shadow(1px 1.5px 0 #385dab) drop-shadow(0 3px 3px #0a142c9d)!important;
+ pointer-events:none!important;
+}
+.application #orbiqra-collapsible-sidebar .nova-app-sidebar-main .navicon.lp-icon-3d{
+ display:grid!important;place-items:center!important;
+ width:33px!important;height:33px!important;min-width:33px!important;
+ border:1px solid #5b78a9!important;border-radius:10px!important;
+ background:#273a5b!important;
+ box-shadow:0 3px 0 #111d37,0 7px 10px #0711263e!important;
+ transform:translateY(0)!important;
+}
+.application #orbiqra-collapsible-sidebar .nova-app-sidebar-main .navicon.lp-icon-3d .glass-outline-svg,
+.application .mobile-app-menu .navicon.lp-icon-3d .glass-outline-svg{
+ display:block!important;fill:none!important;
+ stroke:#c4dcff!important;stroke-width:1.85!important;
+ filter:drop-shadow(1px 1.2px 0 #3c5fa7) drop-shadow(0 2px 2px #0d182e8c)!important;
+}
+.application #orbiqra-collapsible-sidebar .nova-app-sidebar-main .nav-link.active .navicon.lp-icon-3d{
+ border-color:#90b1ee!important;background:#355aa2!important;
+ box-shadow:0 3px 0 #192e57,0 8px 13px #07112663!important;
+}
+.application .stat-icon.lp-icon-3d,.application .empty-icon.lp-icon-3d{
+ background:#273e68!important;border:1px solid #6486b8!important;
+ box-shadow:0 4px 0 #142642,0 10px 16px #0b15304b!important;
+}
+.application .stat-icon.lp-icon-3d svg,.application .empty-icon.lp-icon-3d svg{fill:none!important;stroke:#c6ddff!important;filter:drop-shadow(1px 1px 0 #5475b4)!important}
+@media(prefers-reduced-motion:reduce){
+ .application #orbiqra-collapsible-sidebar .orbiqra-collapsed-rail>a{transition:none!important;transform:none!important}
+}
