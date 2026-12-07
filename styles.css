@@ -858,3 +858,30 @@ body:has(.nova:not(.hidden)){background:#0b2632!important;color:#eff7fa!importan
 @media(max-width:1100px){.application .sidebar{width:270px!important}.application .nova-app-rail{width:56px;min-width:56px}.application .app-content{padding:0 23px 65px!important}}
 @media(max-width:790px){.application .sidebar{display:none!important}.application .app-content{padding:0 18px 55px!important}.application .nova-app-topbar{height:63px;margin-bottom:26px}.application .app-page-head h1{font-size:35px!important}.application .mobile-app-header{background:#e8f1f3!important;color:#173947!important}.application .mobile-app-menu{background:#e8f1f3!important}.application .mobile-app-menu a.active{background:#1c5369!important;color:#fff!important}}
 @media(max-width:520px){.application .nova-topbar-status{font-size:8px}.application .nova-topbar-location{font-size:10px}.application .app-content{padding:0 13px 45px!important}.application .app-page-head h1{font-size:30px!important}.application .stat-panel{padding:16px!important;min-height:125px!important}.application .stat-panel strong{font-size:26px!important}}
+
+
+/* Unified midnight sign-in / sign-up experience */
+.auth-view{min-height:100vh;background:radial-gradient(ellipse 60% 75% at 0% 20%,#34778a6b,transparent 75%),#0d2a37!important;color:#f2faff!important;font-family:'DM Sans',sans-serif}
+.auth-view .auth-top{border-bottom:1px solid #ffffff1d!important;background:#0f2d3b7a!important}
+.auth-view .auth-top .logo{font-family:Manrope,sans-serif!important;color:#f3fcff!important;letter-spacing:-.04em!important}
+.auth-view .auth-top .logo-icon{background:#18546c!important;color:#fff!important;border:1px solid #8dbac8!important;box-shadow:none!important}
+.auth-view .auth-top .logo-ai{color:#a0c8d5!important}
+.auth-view .auth-home{color:#b6d1da!important}
+.auth-view .auth-wrap{max-width:1160px!important;gap:70px!important;align-items:center}
+.auth-view .auth-intro .eyebrow{color:#a0cbd9!important;letter-spacing:.15em}
+.auth-view .auth-intro h1{font-family:Manrope,sans-serif!important;color:#f5fbff!important;font-size:clamp(47px,5vw,75px)!important;line-height:1.1!important;letter-spacing:-.065em!important}
+.auth-view .auth-intro .text-accent{color:#9fcbd8!important}
+.auth-view .auth-intro p{color:#b0ccd4!important;line-height:1.8}
+.auth-view .auth-art{background:linear-gradient(135deg,#2d6275,#163e50)!important;border:1px solid #86b6c43d!important;border-radius:18px!important;box-shadow:0 25px 60px #051a2555!important}
+.auth-view .auth-art>div,.auth-view .auth-art>span{color:#e9faff!important}
+.auth-view .auth-art:before{background:#6bbacb!important;opacity:.25!important}.auth-view .auth-art:after{background:#c8eef2!important;opacity:.12!important}
+.auth-view .auth-card{background:#f1f7f7!important;color:#173947!important;border:1px solid #b9d8e0!important;border-radius:18px!important;box-shadow:0 40px 95px #0317218a!important;padding:38px!important}
+.auth-view .auth-card h2{font-family:Manrope,sans-serif!important;color:#193d4a!important;letter-spacing:-.04em!important}
+.auth-view .auth-card .description{color:#69828e!important}
+.auth-view .auth-card .field{color:#456777!important}
+.auth-view .auth-card .field input{background:#fff!important;border:1px solid #c9dce3!important;color:#183845!important;border-radius:9px!important}
+.auth-view .auth-card .field input:focus{border-color:#3b8aa4!important;box-shadow:0 0 0 4px #3b8aa424!important}
+.auth-view .auth-card .button-accent{background:#164c62!important;border-color:#164c62!important;color:#fff!important;box-shadow:0 9px 28px #15445627!important;border-radius:9px!important}
+.auth-view .auth-card .info-box{background:#e1eff2!important;color:#416878!important;border-color:#c8e1e8!important}
+.auth-view .auth-switch a,.auth-view .auth-card a{color:#246d88!important}
+@media(max-width:650px){.auth-view .auth-wrap{gap:24px!important}.auth-view .auth-intro h1{font-size:45px!important}.auth-view .auth-card{padding:24px!important}}
