@@ -213,6 +213,6 @@ siteMenuButton?.addEventListener('click',()=>toggleSiteMenu(siteMobileNav.hidden
 siteMobileNav?.addEventListener('click',event=>{if(event.target.closest('a'))toggleSiteMenu(false);});
 document.addEventListener('keydown',event=>{if(event.key==='Escape')toggleSiteMenu(false);});
 window.addEventListener('hashchange',()=>toggleSiteMenu(false));
-window.addEventListener('resize',()=>{if(window.innerWidth>900)toggleSiteMenu(false);});
+window.addEventListener('resize',()=>{if(window.innerWidth>920)toggleSiteMenu(false);});
 $('year').textContent = new Date().getFullYear();
 (async()=>{await loadSession();await route();})();
