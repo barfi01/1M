@@ -7,7 +7,7 @@
   "engines": { "node": ">=20" },
   "scripts": {
     "test": "node --test tests/*.test.js",
-    "check": "node --check api/auth.js && node --check api/records.js && node --check api/team.js && node --check lib/server.js && node --check app.js"
+    "check": "node --check api/auth.js && node --check api/records.js && node --check api/team.js && node --check api/billing.js && node --check api/paddle-webhook.js && node --check lib/billing-pure.js && node --check lib/billing-server.js && node --check lib/server.js && node --check app.js"
   },
   "dependencies": { "@vercel/blob": "^2.6.1" }
 }
