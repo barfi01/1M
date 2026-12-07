@@ -200,5 +200,19 @@ document.addEventListener('submit',async e=>{
 $('mobile-menu-btn').addEventListener('click',()=>{$('mobile-app-menu').classList.toggle('hidden');});
 $('modal-root').addEventListener('click',e=>{if(e.target.classList.contains('modal-backdrop'))closeModal();});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();});
+// Responsive marketing navigation (stays separate from the authenticated app menu).
+const siteMenuButton=$('site-menu-toggle');
+const siteMobileNav=$('site-mobile-nav');
+function toggleSiteMenu(open) {
+ if(!siteMenuButton||!siteMobileNav)return;
+ siteMobileNav.hidden=!open;
+ siteMenuButton.setAttribute('aria-expanded',String(open));
+ siteMenuButton.setAttribute('aria-label',open?'Close navigation':'Open navigation');
+}
+siteMenuButton?.addEventListener('click',()=>toggleSiteMenu(siteMobileNav.hidden));
+siteMobileNav?.addEventListener('click',event=>{if(event.target.closest('a'))toggleSiteMenu(false);});
+document.addEventListener('keydown',event=>{if(event.key==='Escape')toggleSiteMenu(false);});
+window.addEventListener('hashchange',()=>toggleSiteMenu(false));
+window.addEventListener('resize',()=>{if(window.innerWidth>900)toggleSiteMenu(false);});
 $('year').textContent = new Date().getFullYear();
 (async()=>{await loadSession();await route();})();
