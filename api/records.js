@@ -12,7 +12,7 @@ export default guard(async (req, res) => {
   const type = String(u.searchParams.get('type') || '');
   if (!GROUPS.has(type)) throw new HttpError(400, 'Invalid record type');
   if (req.method === 'GET') {
-    const data = await listJson(orgPath(user.orgId, type, ''), 500);
+    const data = await listJson(`organizations/${user.orgId}/${type}/`, 500);
     data.sort((a,b)=>String(b.updatedAt).localeCompare(String(a.updatedAt)));
     return respond(res, 200, { records:data, truncated: data.length >= 500 });
   }
