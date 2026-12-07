@@ -10,8 +10,8 @@
   <meta name="theme-color" content="#111b34" />
   <title>Orbiqra | AI Business Automation & CRM</title>
   <link rel="icon" type="image/svg+xml" sizes="any" href="/favicon.svg?v=2" />
-  <link rel="stylesheet" href="/styles.css?v=orbiqra-no-arrows-20261208" />
-  <script defer src="/app.js?v=orbiqra-no-arrows-20261208"></script>
+  <link rel="stylesheet" href="/styles.css?v=orbiqra-animated-appearance-20261208" />
+  <script defer src="/app.js?v=orbiqra-animated-appearance-20261208"></script>
   <script defer src="/billing-ui.js?v=orbiqra-no-arrows-20261208"></script>
 </head>
 <body>
@@ -87,8 +87,20 @@
  const app=document.getElementById('application');
  const btn=document.getElementById('sidebar-theme-toggle');
  if(!app||!btn)return;
- function setTheme(dark){app.classList.toggle('workspace-dark',dark);app.classList.toggle('workspace-light',!dark);btn.setAttribute('aria-pressed',String(dark));btn.title=dark?'Switch to light mode':'Switch to dark mode';}
- setTheme(localStorage.getItem('leadpilot-workspace-theme')==='dark');
- btn.addEventListener('click',()=>{const dark=!app.classList.contains('workspace-dark');setTheme(dark);localStorage.setItem('leadpilot-workspace-theme',dark?'dark':'light')});
+ function setTheme(dark){
+ app.classList.toggle('workspace-dark',dark);
+ app.classList.toggle('workspace-light',!dark);
+ app.dataset.theme=dark?'dark':'light';
+ btn.setAttribute('aria-pressed',String(dark));
+ btn.setAttribute('aria-label',dark?'Switch to light mode':'Switch to dark mode');
+ btn.title=dark?'Switch to light mode':'Switch to dark mode';
+ const appearance=document.getElementById('appearance-theme-toggle');
+ if(appearance){appearance.setAttribute('aria-pressed',String(dark));appearance.textContent=dark?'Switch to Light Mode':'Switch to Dark Mode';}
+ }
+ const saved=localStorage.getItem('leadpilot-workspace-theme');
+ setTheme(saved==='light'?false:true);
+ function toggleTheme(){const dark=!app.classList.contains('workspace-dark');setTheme(dark);localStorage.setItem('leadpilot-workspace-theme',dark?'dark':'light');}
+ btn.addEventListener('click',toggleTheme);
+ document.addEventListener('click',event=>{if(event.target.closest('#appearance-theme-toggle'))toggleTheme();});
 })();
 </script></body></html>
