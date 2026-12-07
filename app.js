@@ -310,5 +310,24 @@ if(glassStage && window.matchMedia && !window.matchMedia('(prefers-reduced-motio
   });
 }
 
+
+/* Collapsible desktop navigation. Only one sidebar mode is visible at a time. */
+(function setupCollapsibleSidebar(){
+ const sidebar=document.getElementById('orbiqra-collapsible-sidebar');
+ const open=document.getElementById('orbiqra-rail-open');
+ const close=document.getElementById('orbiqra-sidebar-close');
+ if(!sidebar||!open||!close)return;
+ function expanded(on){
+  sidebar.classList.toggle('orbiqra-expanded',on);
+  open.setAttribute('aria-expanded',String(on));
+  close.setAttribute('aria-expanded',String(on));
+ }
+ expanded(false);
+ open.addEventListener('click',()=>expanded(true));
+ close.addEventListener('click',()=>expanded(false));
+ sidebar.querySelectorAll('.orbiqra-collapsed-rail a[href]').forEach(link=>link.addEventListener('click',()=>expanded(true)));
+ document.addEventListener('keydown',event=>{if(event.key==='Escape'&&sidebar.classList.contains('orbiqra-expanded')){expanded(false);open.focus();}});
+})();
+
 $('year').textContent = new Date().getFullYear();
 (async()=>{await loadSession();await route();})();
