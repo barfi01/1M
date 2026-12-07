@@ -5,7 +5,30 @@ const h = (x) => String(x ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<'
 const money = (v) => new Intl.NumberFormat('en-US', { style:'currency', currency:'USD', maximumFractionDigits:0 }).format(Number(v || 0));
 const dateLabel = (s) => s ? new Date(`${s}T12:00:00`).toLocaleDateString('en-US', { month:'short', day:'numeric', year:'numeric' }) : '—';
 const STATUS = ['New', 'Contacted', 'Qualified', 'Quoted', 'Won', 'Lost'];
-const NAV = [ ['overview','Overview','◫'], ['leads','Leads','◎'], ['pipeline','Sales Pipeline','▦'], ['quotes','Quotes','＄'], ['tasks','Follow-ups','◷'], ['team','Team','♧'], ['billing','Billing','＄'], ['settings','Settings','⚙'] ];
+const NAV = [ ['overview','Overview','layout-dashboard'], ['leads','Leads','users'], ['pipeline','Sales Pipeline','layers'], ['quotes','Quotes','file-text'], ['tasks','Follow-ups','clock'], ['team','Team','user-round-plus'], ['billing','Billing','credit-card'], ['settings','Settings','settings'] ];
+
+/* Stroke-only icons drawn in SVG; soft 3D depth comes from CSS rather than filled glyphs. */
+const GLASS_ICON_PATHS = Object.freeze({
+  'layout-dashboard':'<rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/>',
+  'users':'<path d="M16 20v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 20v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>',
+  'user-round-plus':'<path d="M16 21v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2"/><circle cx="9.5" cy="7" r="4"/><path d="M19 8v6m-3-3h6"/>',
+  'layers':'<path d="m12 2 9.5 5.5L12 13 2.5 7.5 12 2Z"/><path d="m2.5 12 9.5 5.5 9.5-5.5M2.5 16.5 12 22l9.5-5.5"/>',
+  'file-text':'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 13h8M8 17h8"/>',
+  'clock':'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  'credit-card':'<rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19M6.5 15.5h4"/>',
+  'settings':'<path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"/><path d="m19.4 15 .9 1.6-1.7 2.9-1.8-.1a8 8 0 0 1-1.7 1l-.9 1.6h-3.4l-.9-1.6a8 8 0 0 1-1.7-1l-1.8.1-1.7-2.9.9-1.6a8 8 0 0 1 0-2l-.9-1.6 1.7-2.9 1.8.1a8 8 0 0 1 1.7-1l.9-1.6h3.4l.9 1.6a8 8 0 0 1 1.7 1l1.8-.1 1.7 2.9-.9 1.6a8 8 0 0 1 0 2Z"/>',
+  'arrow-up-right':'<path d="M7 17 17 7M7 7h10v10"/>',
+  'chevron-down':'<path d="m6 9 6 6 6-6"/>',
+  'check-circle':'<circle cx="12" cy="12" r="9"/><path d="m8.5 12 2.5 2.5 4.5-5"/>',
+  'sparkles':'<path d="m12 3 1.7 5.3L19 10l-5.3 1.7L12 17l-1.7-5.3L5 10l5.3-1.7L12 3ZM19 17l.7 2.3L22 20l-2.3.7L19 23l-.7-2.3L16 20l2.3-.7L19 17Z"/>',
+  'search':'<circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/>',
+  'plus':'<path d="M12 5v14M5 12h14"/>'
+});
+function glassOutlineIcon(icon, size=20){
+  const paths=GLASS_ICON_PATHS[icon] || GLASS_ICON_PATHS['layers'];
+  return '<svg class="glass-outline-svg" width="'+Number(size)+'" height="'+Number(size)+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">'+paths+'</svg>';
+}
+
 const LABELS = { overview:['Overview','A clearer view of your business.'],leads:['Lead Management','Your customer inquiries and new opportunities.'],pipeline:['Sales Pipeline','Move opportunities through the sales process.'],quotes:['Quotes & Estimates','Keep pricing and proposals organized.'],tasks:['Follow-up Tasks','Stay ahead of callbacks and next steps.'],team:['Team Members','Invite your colleagues into the same workspace.'],billing:['Billing & Plans','Manage your workspace subscription and payment method.'],settings:['Settings','Keep your workspace and account secure.'] };
 function toast(message, type = 'success') { const el = document.createElement('div'); el.className = `toast ${type}`; el.textContent = message; $('toasts').appendChild(el); setTimeout(() => el.remove(), 4500); }
 function loading(el = 'app-body') { $(el).innerHTML = '<div class="loading">Loading your workspace…</div>'; }
@@ -90,7 +113,7 @@ function renderAuth(mode, invite = '') {
   });
 }
 function renderNav() {
-  const links=NAV.map(([key,label,icon])=>`<a class="nav-link ${state.page===key?'active':''}" href="#/app/${key}"><span class="navicon">${icon}</span>${label}</a>`).join('');
+  const links=NAV.map(([key,label,icon])=>`<a class="nav-link ${state.page===key?'active':''}" href="#/app/${key}"><span class="navicon lp-icon-3d">${glassOutlineIcon(icon,20)}</span>${label}</a>`).join('');
   $('app-nav').innerHTML=`<div>${links}</div>`;
   $('mobile-app-menu').innerHTML=links + '<button data-action="logout">Sign out ⇥</button>';
   $('mobile-app-menu').classList.add('hidden');
@@ -214,5 +237,35 @@ siteMobileNav?.addEventListener('click',event=>{if(event.target.closest('a'))tog
 document.addEventListener('keydown',event=>{if(event.key==='Escape')toggleSiteMenu(false);});
 window.addEventListener('hashchange',()=>toggleSiteMenu(false));
 window.addEventListener('resize',()=>{if(window.innerWidth>920)toggleSiteMenu(false);});
+
+/* Convert design-preview icon markers into lightweight accessible outlined SVGs. */
+for (const node of document.querySelectorAll('[data-glass-icon]')){
+  const name=node.getAttribute('data-glass-icon');
+  if (Object.hasOwn(GLASS_ICON_PATHS,name)) {
+    node.innerHTML=glassOutlineIcon(name, node.classList.contains('lp-mini-icon')?23:17);
+    node.classList.add('glass-icon-ready');
+  }
+}
+const glassStage=document.querySelector('.lp-hero-stage');
+if(glassStage && window.matchMedia && !window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+  let raf=0;
+  glassStage.addEventListener('pointermove',evt=>{
+    if(evt.pointerType!=='mouse')return;
+    if(raf)cancelAnimationFrame(raf);
+    raf=requestAnimationFrame(()=>{
+      const rect=glassStage.getBoundingClientRect();
+      const x=((evt.clientX-rect.left)/rect.width-.5)*2;
+      const y=((evt.clientY-rect.top)/rect.height-.5)*2;
+      glassStage.style.setProperty('--gl-pointer-x',String(x));
+      glassStage.style.setProperty('--gl-pointer-y',String(y));
+      raf=0;
+    });
+  },{passive:true});
+  glassStage.addEventListener('pointerleave',()=>{
+    glassStage.style.setProperty('--gl-pointer-x','0');
+    glassStage.style.setProperty('--gl-pointer-y','0');
+  });
+}
+
 $('year').textContent = new Date().getFullYear();
 (async()=>{await loadSession();await route();})();
