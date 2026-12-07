@@ -1,12 +1,12 @@
 /* LeadPilot AI — production pilot frontend. No fake data, all writes go through authenticated APIs. */
-const state = { user: null, records: { leads: [], quotes: [], tasks: [] }, members: [], page: 'overview', search: '', modal: null, ready: false };
+const state = { user: null, records: { leads: [], quotes: [], tasks: [] }, members: [], page: 'overview', search: '', modal: null, billing: null, ready: false };
 const $ = (id) => document.getElementById(id);
 const h = (x) => String(x ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const money = (v) => new Intl.NumberFormat('en-US', { style:'currency', currency:'USD', maximumFractionDigits:0 }).format(Number(v || 0));
 const dateLabel = (s) => s ? new Date(`${s}T12:00:00`).toLocaleDateString('en-US', { month:'short', day:'numeric', year:'numeric' }) : '—';
 const STATUS = ['New', 'Contacted', 'Qualified', 'Quoted', 'Won', 'Lost'];
-const NAV = [ ['overview','Overview','◫'], ['leads','Leads','◎'], ['pipeline','Sales Pipeline','▦'], ['quotes','Quotes','＄'], ['tasks','Follow-ups','◷'], ['team','Team','♧'], ['settings','Settings','⚙'] ];
-const LABELS = { overview:['Overview','A clearer view of your business.'],leads:['Lead Management','Your customer inquiries and new opportunities.'],pipeline:['Sales Pipeline','Move opportunities through the sales process.'],quotes:['Quotes & Estimates','Keep pricing and proposals organized.'],tasks:['Follow-up Tasks','Stay ahead of callbacks and next steps.'],team:['Team Members','Invite your colleagues into the same workspace.'],settings:['Settings','Keep your workspace and account secure.'] };
+const NAV = [ ['overview','Overview','◫'], ['leads','Leads','◎'], ['pipeline','Sales Pipeline','▦'], ['quotes','Quotes','＄'], ['tasks','Follow-ups','◷'], ['team','Team','♧'], ['billing','Billing','＄'], ['settings','Settings','⚙'] ];
+const LABELS = { overview:['Overview','A clearer view of your business.'],leads:['Lead Management','Your customer inquiries and new opportunities.'],pipeline:['Sales Pipeline','Move opportunities through the sales process.'],quotes:['Quotes & Estimates','Keep pricing and proposals organized.'],tasks:['Follow-up Tasks','Stay ahead of callbacks and next steps.'],team:['Team Members','Invite your colleagues into the same workspace.'],billing:['Billing & Plans','Manage your workspace subscription and payment method.'],settings:['Settings','Keep your workspace and account secure.'] };
 function toast(message, type = 'success') { const el = document.createElement('div'); el.className = `toast ${type}`; el.textContent = message; $('toasts').appendChild(el); setTimeout(() => el.remove(), 4500); }
 function loading(el = 'app-body') { $(el).innerHTML = '<div class="loading">Loading your workspace…</div>'; }
 async function api(url, method = 'GET', data) {
@@ -98,6 +98,7 @@ function renderNav() {
 async function refreshPage() {
   try {
     if (state.page==='team') {state.members=(await api('/api/team')).members;}
+    else if (state.page==='billing') {state.billing=await api('/api/billing');}
     else if (state.page!=='settings') {
       if (state.page==='overview') await Promise.all(['leads','quotes','tasks'].map(loadType));
       else if (state.page==='pipeline') await loadType('leads');
@@ -107,7 +108,7 @@ async function refreshPage() {
   } catch(e) { $('app-body').innerHTML=`<div class="panel empty-state"><h3>Could not load this page</h3><p>${h(e.message)}</p><button class="button button-light" data-action="refresh">Try again</button></div>`; }
 }
 async function loadType(type) {state.records[type] = (await api(`/api/records?type=${encodeURIComponent(type)}`)).records || [];}
-function renderPage(){const content={overview:overviewPage,leads:leadsPage,pipeline:pipelinePage,quotes:quotesPage,tasks:tasksPage,team:teamPage,settings:settingsPage};$('app-body').innerHTML=content[state.page]();}
+function renderPage(){const content={overview:overviewPage,leads:leadsPage,pipeline:pipelinePage,quotes:quotesPage,tasks:tasksPage,team:teamPage,billing:billingPage,settings:settingsPage};$('app-body').innerHTML=content[state.page]();}
 function actionEmpty(text,sub,record){return `<div class="empty-state"><div class="empty-icon">◎</div><h3>${text}</h3><p>${sub}</p>${record?`<button class="button button-accent" data-action="new-record" data-type="${record}">+ Add your first ${record.slice(0,-1)}</button>`:''}</div>`;}
 function statusTag(s){return `<span class="tag tag-${h(String(s).toLowerCase().replace(/\s+/g,'-'))}">${h(s)}</span>`;}
 function initials(s){return h(String(s||'?').split(' ').slice(0,2).map(p=>p.charAt(0)).join('').toUpperCase());}
