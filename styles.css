@@ -1797,3 +1797,61 @@ html::-webkit-scrollbar,body::-webkit-scrollbar,
 
 /* Workflow steps are clean text rows, not selected/highlighted cards. */
 .website.nova .nova-steps article{background:transparent!important;background-color:transparent!important;border:0!important;box-shadow:none!important;outline:0!important}
+
+
+/* Reference-style raised outline icon system for the Orbiqra dashboard. */
+.application #orbiqra-collapsible-sidebar .nova-app-sidebar-main .navicon.lp-icon-3d,
+.application .mobile-app-menu .navicon.lp-icon-3d{
+ width:38px!important;height:38px!important;min-width:38px!important;
+ display:grid!important;place-items:center!important;
+ border-radius:11px!important;background:#f7f8fa!important;
+ border:1px solid #e0e3e9!important;
+ box-shadow:0 3px 0 #aeb4bf,0 6px 10px #00000030!important;
+ transition:transform .2s ease,box-shadow .2s ease!important;
+}
+.application #orbiqra-collapsible-sidebar .nova-app-sidebar-main .navicon.lp-icon-3d svg,
+.application .mobile-app-menu .navicon.lp-icon-3d svg{
+ width:24px!important;height:24px!important;
+ fill:none!important;stroke:#1b1e23!important;stroke-width:2.25!important;
+ filter:drop-shadow(1px 1.5px 0 #9298a3) drop-shadow(0 2px 2px #00000040)!important;
+}
+.application #orbiqra-collapsible-sidebar .nova-app-sidebar-main .nav-link:hover .navicon.lp-icon-3d{
+ transform:translateY(-2px)!important;
+ box-shadow:0 5px 0 #aeb4bf,0 9px 13px #00000028!important;
+}
+.application #orbiqra-collapsible-sidebar .nova-app-sidebar-main .nav-link.active .navicon.lp-icon-3d{
+ background:#fff!important;border-color:#f8cf4f!important;
+ box-shadow:0 3px 0 #c4a444,0 6px 11px #00000035!important;
+}
+.application #orbiqra-collapsible-sidebar .nova-app-sidebar-main .nav-link.active .navicon.lp-icon-3d svg{
+ stroke:#171b23!important;
+}
+.application #orbiqra-collapsible-sidebar .orbiqra-collapsed-rail .oq-rail-outline{
+ stroke:#f5f7ff!important;stroke-width:2.2!important;
+ filter:drop-shadow(1px 1.4px 0 #6886ba) drop-shadow(0 3px 3px #00000070)!important;
+}
+.application.workspace-dark #orbiqra-collapsible-sidebar .nova-app-sidebar-main .navicon.lp-icon-3d,
+.application.workspace-dark .mobile-app-menu .navicon.lp-icon-3d{
+ background:#28354b!important;border-color:#637591!important;
+ box-shadow:0 3px 0 #111b2e,0 7px 12px #00000060!important;
+}
+.application.workspace-dark #orbiqra-collapsible-sidebar .nova-app-sidebar-main .navicon.lp-icon-3d svg,
+.application.workspace-dark .mobile-app-menu .navicon.lp-icon-3d svg{
+ stroke:#f5f7ff!important;
+ filter:drop-shadow(1px 1.5px 0 #6d8cc9) drop-shadow(0 2px 3px #020917)!important;
+}
+.application.workspace-dark #orbiqra-collapsible-sidebar .nova-app-sidebar-main .nav-link.active .navicon.lp-icon-3d{
+ background:#365da6!important;border-color:#f2c94c!important;
+ box-shadow:0 3px 0 #1c315b,0 7px 12px #00000066!important;
+}
+.application .stat-icon.lp-icon-3d svg,.application .empty-icon.lp-icon-3d svg{
+ fill:none!important;stroke:#f4f6ff!important;stroke-width:2.2!important;
+ filter:drop-shadow(1px 1px 0 #48639c) drop-shadow(0 2px 2px #00000045)!important;
+}
+.application.workspace-light .stat-icon.lp-icon-3d svg,
+.application.workspace-light .empty-icon.lp-icon-3d svg{
+ stroke:#1c2432!important;filter:drop-shadow(1px 1px 0 #8d9bb2)!important;
+}
+@media(prefers-reduced-motion:reduce){
+ .application #orbiqra-collapsible-sidebar .nova-app-sidebar-main .navicon.lp-icon-3d{transition:none!important}
+}
