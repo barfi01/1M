@@ -1,4 +1,4 @@
-/* LeadPilot AI — production pilot frontend. No fake data, all writes go through authenticated APIs. */
+/* Orbiqra — production pilot frontend. No fake data, all writes go through authenticated APIs. */
 const state = { user: null, records: { leads: [], quotes: [], tasks: [] }, members: [], page: 'overview', search: '', modal: null, billing: null, ready: false };
 const $ = (id) => document.getElementById(id);
 const h = (x) => String(x ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -100,7 +100,7 @@ function renderAuth(mode, invite = '') {
     ${signup ? '<p class="helper-text">Use a strong, unique password. Password-reset email is not available during early access.</p>' : ''}
     <div id="form-error" class="error-text hidden"></div><button class="button button-accent" type="submit">${signup ? 'Create account' : 'Sign in'} <span>→</span></button>
     ${signup ? '<div class="info-box">Your workspace starts empty. Customer information stays in private server-side storage, not your browser.</div>' : ''}
-  </form><div class="auth-switch">${signup ? 'Already have an account? <a href="#/login">Log in</a>' : 'New to LeadPilot? <a href="#/signup">Create an account</a>'}</div>`;
+  </form><div class="auth-switch">${signup ? 'Already have an account? <a href="#/login">Log in</a>' : 'New to Orbiqra? <a href="#/signup">Create an account</a>'}</div>`;
   const form=$('auth-entry');
   form.addEventListener('submit', async e => {
     e.preventDefault();
