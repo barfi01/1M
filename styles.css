@@ -1613,3 +1613,17 @@ html::-webkit-scrollbar,body::-webkit-scrollbar,
 .website.nova .nova-primary:hover,.website.nova .nova-nav-cta:hover,.website.nova .nova-plan-button:hover{transform:translateY(-3px)!important;box-shadow:0 5px 0 #b48a38,0 13px 19px #040c2377!important}
 @media(max-width:920px){.website.nova .nova-hero-split .nova-stage .nova-screen{transform:none!important;will-change:auto!important}.website.nova .nova-hero-split .nova-float{animation:none!important}}
 @media(prefers-reduced-motion:reduce){.website.nova .nova-hero-split .nova-screen,.website.nova .nova-hero-split .nova-float,.website.nova .nova-orbit,.application .stat-panel,.application .ai-metric,.application .pipeline-card{animation:none!important;transition:none!important;transform:none!important;will-change:auto!important}}
+
+/* Clear dashboard typography — avoid duplicate navigation captions and mid-word wrapping */
+.application #orbiqra-collapsible-sidebar .nova-app-sidebar-main>.logo{white-space:nowrap!important;flex-wrap:nowrap!important}
+.application #orbiqra-collapsible-sidebar .orbiqra-wordmark{white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+.application #orbiqra-collapsible-sidebar .workspace-card{min-width:0!important;flex-wrap:nowrap!important}
+.application #orbiqra-collapsible-sidebar .workspace-card>div:last-child{min-width:0!important;flex:1!important}
+.application #orbiqra-collapsible-sidebar #workspace-name,.application #orbiqra-collapsible-sidebar #workspace-role{display:block!important;max-width:100%!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important;word-break:normal!important;overflow-wrap:normal!important}
+.application #orbiqra-collapsible-sidebar .sidebar-design-head>span,.application #orbiqra-collapsible-sidebar .nova-nav-group-title{white-space:nowrap!important;word-break:normal!important;overflow-wrap:normal!important}
+.application #orbiqra-collapsible-sidebar .nav-link{white-space:nowrap!important;flex-wrap:nowrap!important;min-width:0!important}
+.application #orbiqra-collapsible-sidebar .nav-link>span:not(.navicon):not(.nova-nav-arrow){white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;min-width:0!important}
+.application .orbiqra-desktop-topbar-left,.application .orbiqra-desktop-topbar-right,.application .app-breadcrumb{white-space:nowrap!important;word-break:normal!important;overflow-wrap:normal!important}
+.application .orbiqra-desktop-topbar-left{min-width:0!important;overflow:hidden!important;text-overflow:ellipsis!important}
+.application .app-page-head h1{word-break:normal!important;overflow-wrap:normal!important}
+@media(min-width:901px){.application #orbiqra-collapsible-sidebar.orbiqra-expanded{width:266px!important;min-width:266px!important;max-width:266px!important;flex-basis:266px!important}}
