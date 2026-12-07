@@ -2,7 +2,7 @@ name: Materialize LeadPilot AI source
 on:
   push:
     branches: [main]
-    paths: ['source-bundle.br.b64']
+    paths: ['source-bundle.br.b64', 'billing-source-bundle.br.b64']
   workflow_dispatch:
 permissions:
   contents: write
@@ -18,7 +18,8 @@ jobs:
         run: |
           node <<'NODE'
           const fs = require('fs'), zlib = require('zlib'), path = require('path');
-          const encoded = fs.readFileSync('source-bundle.br.b64', 'utf8').trim();
+          const source = fs.existsSync('billing-source-bundle.br.b64') ? 'billing-source-bundle.br.b64' : 'source-bundle.br.b64';
+          const encoded = fs.readFileSync(source, 'utf8').trim();
           const files = JSON.parse(zlib.brotliDecompressSync(Buffer.from(encoded,'base64')).toString('utf8'));
           const permitted = /^[a-zA-Z0-9_./-]+$/;
           for (const [name, data] of Object.entries(files)) {
