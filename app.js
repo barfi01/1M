@@ -1,11 +1,11 @@
 /* Orbiqra — production pilot frontend. No fake data, all writes go through authenticated APIs. */
-const state = { user: null, records: { leads: [], quotes: [], tasks: [] }, members: [], page: 'overview', search: '', modal: null, billing: null, ready: false };
+const state = { user: null, records: { leads: [], quotes: [], tasks: [] }, members: [], page: 'overview', search: '', modal: null, billing: null, automation: null, aiReply: '', ready: false };
 const $ = (id) => document.getElementById(id);
 const h = (x) => String(x ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const money = (v) => new Intl.NumberFormat('en-US', { style:'currency', currency:'USD', maximumFractionDigits:0 }).format(Number(v || 0));
 const dateLabel = (s) => s ? new Date(`${s}T12:00:00`).toLocaleDateString('en-US', { month:'short', day:'numeric', year:'numeric' }) : '—';
 const STATUS = ['New', 'Contacted', 'Qualified', 'Quoted', 'Won', 'Lost'];
-const NAV = [ ['overview','Overview','layout-dashboard'], ['leads','Leads','users'], ['pipeline','Sales Pipeline','layers'], ['quotes','Quotes','file-text'], ['tasks','Follow-ups','clock'], ['team','Team','user-round-plus'], ['billing','Billing','credit-card'], ['settings','Settings','settings'] ];
+const NAV = [ ['overview','Overview','layout-dashboard'], ['automation','AI Automation','sparkles'], ['leads','Leads','users'], ['pipeline','Sales Pipeline','layers'], ['quotes','Quotes','file-text'], ['tasks','Follow-ups','clock'], ['team','Team','user-round-plus'], ['billing','Billing','credit-card'], ['settings','Settings','settings'] ];
 
 /* Stroke-only icons drawn in SVG; soft 3D depth comes from CSS rather than filled glyphs. */
 const GLASS_ICON_PATHS = Object.freeze({
@@ -29,7 +29,7 @@ function glassOutlineIcon(icon, size=20){
   return '<svg class="glass-outline-svg" width="'+Number(size)+'" height="'+Number(size)+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">'+paths+'</svg>';
 }
 
-const LABELS = { overview:['Overview','A clearer view of your business.'],leads:['Lead Management','Your customer inquiries and new opportunities.'],pipeline:['Sales Pipeline','Move opportunities through the sales process.'],quotes:['Quotes & Estimates','Keep pricing and proposals organized.'],tasks:['Follow-up Tasks','Stay ahead of callbacks and next steps.'],team:['Team Members','Invite your colleagues into the same workspace.'],billing:['Billing & Plans','Manage your workspace subscription and payment method.'],settings:['Settings','Keep your workspace and account secure.'] };
+const LABELS = { automation:['AI Automation','Priority insights, suggested workflows and an optional AI writing copilot.'],overview:['Overview','A clearer view of your business.'],leads:['Lead Management','Your customer inquiries and new opportunities.'],pipeline:['Sales Pipeline','Move opportunities through the sales process.'],quotes:['Quotes & Estimates','Keep pricing and proposals organized.'],tasks:['Follow-up Tasks','Stay ahead of callbacks and next steps.'],team:['Team Members','Invite your colleagues into the same workspace.'],billing:['Billing & Plans','Manage your workspace subscription and payment method.'],settings:['Settings','Keep your workspace and account secure.'] };
 function toast(message, type = 'success') { const el = document.createElement('div'); el.className = `toast ${type}`; el.textContent = message; $('toasts').appendChild(el); setTimeout(() => el.remove(), 4500); }
 function loading(el = 'app-body') { $(el).innerHTML = '<div class="loading">Loading your workspace…</div>'; }
 async function api(url, method = 'GET', data) {
@@ -114,9 +114,9 @@ function renderAuth(mode, invite = '') {
 }
 function renderNav() {
   const grouped = [
-    ['WORKSPACE', NAV.slice(0,2)],
-    ['SALES & ACTIVITY', NAV.slice(2,5)],
-    ['ORGANIZATION', NAV.slice(5)]
+    ['WORKSPACE', NAV.slice(0,3)],
+    ['SALES & ACTIVITY', NAV.slice(3,6)],
+    ['ORGANIZATION', NAV.slice(6)]
   ];
   const link=([key,label,icon])=>'<a class="nav-link '+(state.page===key?'active':'')+'" href="#/app/'+key+'"><span class="navicon lp-icon-3d">'+glassOutlineIcon(icon,20)+'</span><span>'+label+'</span><span class="nova-nav-arrow">↗</span></a>';
   $('app-nav').innerHTML=grouped.map(([label,items])=>'<div class="nova-nav-group"><div class="nova-nav-group-title">'+label+'</div>'+items.map(link).join('')+'</div>').join('');
@@ -125,7 +125,8 @@ function renderNav() {
 }
 async function refreshPage() {
   try {
-    if (state.page==='team') {state.members=(await api('/api/team')).members;}
+    if (state.page==='automation') { const result=await api('/api/ai','POST',{action:'insights'}); state.automation=result.insights; }
+    else if (state.page==='team') {state.members=(await api('/api/team')).members;}
     else if (state.page==='billing') {state.billing=await api('/api/billing');}
     else if (state.page!=='settings') {
       if (state.page==='overview') await Promise.all(['leads','quotes','tasks'].map(loadType));
@@ -136,7 +137,20 @@ async function refreshPage() {
   } catch(e) { $('app-body').innerHTML=`<div class="panel empty-state"><h3>Could not load this page</h3><p>${h(e.message)}</p><button class="button button-light" data-action="refresh">Try again</button></div>`; }
 }
 async function loadType(type) {state.records[type] = (await api(`/api/records?type=${encodeURIComponent(type)}`)).records || [];}
-function renderPage(){const content={overview:overviewPage,leads:leadsPage,pipeline:pipelinePage,quotes:quotesPage,tasks:tasksPage,team:teamPage,billing:billingPage,settings:settingsPage};$('app-body').innerHTML=content[state.page]();}
+function renderPage(){const content={automation:automationPage,overview:overviewPage,leads:leadsPage,pipeline:pipelinePage,quotes:quotesPage,tasks:tasksPage,team:teamPage,billing:billingPage,settings:settingsPage};$('app-body').innerHTML=content[state.page]();}
+function automationPage(){
+ const a=state.automation;
+ if(!a) return '<div class="panel"><p>Loading automation workspace…</p></div>';
+ const s=a.summary;
+ const tiles=[['Active opportunities',s.activeLeads],['High-priority leads',s.highPriority],['Follow-ups due',s.tasksDue],['Open quotes',s.openQuotes]];
+ const leadRows=a.priorities.length?a.priorities.map(l=>`<div class="ai-lead-row"><div><strong>${h(l.name)}</strong><small>${h(l.status)} · ${h(l.reason)}</small></div><div class="ai-score">${l.score}/100</div></div>`).join(''):'<p class="ai-muted">Add leads to see data-based priorities here.</p>';
+ const actions=a.suggestions.length?a.suggestions.map((s,i)=>`<article class="ai-action"><div><strong>${h(s.title)}</strong><p>${h(s.reason)} · Due ${h(s.due)}</p></div><button class="button button-light button-small" data-action="ai-create-task" data-index="${i}">Create task</button></article>`).join(''):'<p class="ai-muted">No pending suggested follow-ups. Your active deals are organized.</p>';
+ return `<div class="ai-workspace"><section class="ai-banner"><span class="ai-kicker">ORBIQRA AUTOMATION STUDIO</span><h2>Your business, one step ahead.</h2><p>See lead priorities, review follow-up suggestions and draft messages with an AI copilot when Gateway access is enabled.</p><div class="ai-banner-foot"><span>✦ Private workspace insights</span><span>◉ Human-approved actions</span></div></section>
+ <div class="ai-metrics">${tiles.map(([name,val])=>`<article class="ai-metric"><small>${h(name)}</small><strong>${Number(val)||0}</strong></article>`).join('')}</div>
+ <div class="ai-columns"><section class="panel ai-panel"><div class="panel-title"><div><h2>Priority opportunities</h2><p>Scored with transparent rules, not predictive AI</p></div></div>${leadRows}</section><section class="panel ai-panel"><div class="panel-title"><div><h2>Recommended actions</h2><p>Review and create a task with one click</p></div></div>${actions}</section></div>
+ <section class="panel ai-compose"><div class="panel-title"><div><h2>AI writing copilot</h2><p>Prepare sales replies, outreach and follow-up drafts—nothing is sent automatically.</p></div><span class="ai-optional">AI GATEWAY</span></div><form id="ai-compose-form"><label class="field">What would you like help writing?<textarea id="ai-prompt" maxlength="1400" rows="4" required minlength="5" placeholder="Write a friendly follow-up message after sending a roofing estimate..."></textarea></label><div class="ai-form-footer"><small>Only your text and aggregate metrics are shared with the AI model. Review every draft before using it.</small><button class="button button-accent" type="submit">Generate draft ✦</button></div></form><div id="ai-result" class="ai-result" role="status" aria-live="polite" hidden></div></section>
+ <p class="ai-privacy">${h(a.scoring)} Automated email/SMS sending and scheduled agents are not enabled.</p></div>`;
+}
 function actionEmpty(text,sub,record){return `<div class="empty-state"><div class="empty-icon lp-icon-3d">${glassOutlineIcon("layers",34)}</div><h3>${text}</h3><p>${sub}</p>${record?`<button class="button button-accent" data-action="new-record" data-type="${record}">+ Add your first ${record.slice(0,-1)}</button>`:''}</div>`;}
 function statusTag(s){return `<span class="tag tag-${h(String(s).toLowerCase().replace(/\s+/g,'-'))}">${h(s)}</span>`;}
 function initials(s){return h(String(s||'?').split(' ').slice(0,2).map(p=>p.charAt(0)).join('').toUpperCase());}
@@ -187,6 +201,17 @@ document.addEventListener('click',async e=>{
  const t=e.target.closest('[data-action]');if(!t)return;
  const action=t.dataset.action;
  if(action==='logout')return logout();
+ if(action==='ai-create-task'){
+   const suggestion=state.automation?.suggestions?.[Number(t.dataset.index)];
+   if(!suggestion)return toast('Suggestion is no longer available','error');
+   t.disabled=true;
+   try{
+     await api('/api/records?type=tasks','POST',{title:suggestion.title,leadId:suggestion.leadId,due:suggestion.due,status:'Open',notes:suggestion.notes});
+     toast('Follow-up task added');
+     await refreshPage();
+   }catch(err){toast(err.message,'error');t.disabled=false;}
+   return;
+ }
  if(action==='nav'){location.hash=`#/app/${t.dataset.page}`;return;}
  if(action==='new-record')return openRecord(t.dataset.type);
  if(action==='edit-record')return openRecord(t.dataset.type,t.dataset.id);
@@ -203,6 +228,19 @@ document.addEventListener('click',async e=>{
    try{await api('/api/team','POST',{action:'disable',email:t.dataset.email});state.members=(await api('/api/team')).members;renderPage();toast('Member access disabled');}
    catch(err){toast(err.message,'error');}
  }
+});
+document.addEventListener('submit',async event=>{
+ if(event.target.id!=='ai-compose-form') return;
+ event.preventDefault();
+ const form=event.target, button=form.querySelector('button[type="submit"]'), output=$('ai-result');
+ const message=$('ai-prompt')?.value.trim() || '';
+ if(message.length<5) return toast('Enter a longer request','error');
+ button.disabled=true;button.textContent='Generating...';output.hidden=false;output.textContent='Requesting a draft from AI Gateway...';
+ try{
+   const result=await api('/api/ai','POST',{action:'draft',message});
+   output.textContent=result.text+'\n\nDraft only — review before sending.';
+ }catch(error){output.textContent=error.message;}
+ finally{button.disabled=false;button.textContent='Generate draft ✦';}
 });
 document.addEventListener('change',async e=>{if(e.target.matches('[data-action="stage-change"]'))return moveStage(e.target.dataset.id,e.target.value);if(e.target.id==='stage-filter')updateSearch();});
 document.addEventListener('input',e=>{if(e.target.id==='search-input'){state.search=e.target.value;updateSearch();}});
