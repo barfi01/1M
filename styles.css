@@ -682,3 +682,42 @@ body{background:#faf9f6;color:#17223a}
 @media(max-width:920px){.lp-hero{min-height:0;padding-top:64px}.lp-hero h1{font-size:clamp(52px,9vw,76px)!important}.lp-feature-grid>*{min-width:0}}
 @media(max-width:650px){.website .site-nav{height:70px}.lp-hero{padding-top:44px;padding-bottom:60px}.lp-hero h1{font-size:clamp(42px,10.3vw,59px)!important;letter-spacing:-.06em!important}.lp-hero-copy>p{font-size:14px!important}.lp-hero-stage{filter:none}.lp-dashboard{box-shadow:0 12px 30px #1c3c871e!important}.lp-section-head h2,.lp-flow h2,.lp-faq h2{font-size:clamp(34px,9vw,45px)!important}.lp-final{box-shadow:6px 6px 0 #ffca44!important}.application .app-page-head h1{font-size:30px!important}}
 @media(prefers-reduced-motion:reduce){.lp-hero-copy,.lp-hero-stage,.lp-float-lead,.lp-float-task{animation:none!important}}
+
+/* Reference sidebar: soft white workspace with sculpted rail and ink icons; reversible dark mode */
+.application .sidebar{background:#f7f7f9!important;color:#172238!important;border-right:1px solid #e3e4eb!important;box-shadow:8px 0 34px #2a315612!important}
+.application .sidebar .logo{color:#1c263e!important}
+.application .sidebar .workspace-label{color:#8a91a2!important;letter-spacing:1.3px}
+.application .workspace-label span{color:#2456ee!important}
+.application .workspace-card{background:#fff!important;border:1px solid #e9eaf1!important;color:#283650!important;box-shadow:0 5px 20px #283a5d0c!important}
+.application .sidebar .nav-link{color:#26334b!important;font-weight:600}
+.application .sidebar .nav-link:hover{background:#eeeff7!important;color:#2456ee!important}
+.application .sidebar .nav-link.active{background:linear-gradient(110deg,#2456ee,#4756ff)!important;color:#fff!important;border-radius:22px!important;box-shadow:0 7px 16px #3551ef24!important}
+.application .sidebar .navicon.lp-icon-3d{background:#f1f2f6!important;border:1px solid #e5e7f0!important;color:#1b2740!important;box-shadow:none!important}
+.application .sidebar .nav-link.active .navicon.lp-icon-3d{color:#fff!important;background:rgba(255,255,255,.14)!important;border-color:rgba(255,255,255,.2)!important}
+.application .sidebar-bottom{border-top:1px solid #e6e8f0!important;color:#828ca2!important}
+.application .sidebar-logout{color:#3a4a66!important}
+.application .sidebar-design-head{display:flex;align-items:center;justify-content:space-between;gap:10px;color:#8892a4;font-size:10px;font-weight:700;letter-spacing:1px;padding:19px 8px 12px}
+.application .sidebar-theme-toggle{display:inline-flex;align-items:center;justify-content:space-between;position:relative;width:61px;height:30px;padding:3px 7px;border:1px solid #e4e7f0;border-radius:22px;background:#fff;color:#1d2940;box-shadow:0 2px 8px #34426312;cursor:pointer}
+.application .sidebar-theme-toggle:after{content:"";position:absolute;width:23px;height:23px;border-radius:50%;background:#2456ee;left:3px;top:3px;box-shadow:0 2px 8px #2456ee35;transition:transform .2s ease}
+.application .sidebar-theme-toggle .theme-sun{color:#ffca44;z-index:1}.application .sidebar-theme-toggle .theme-moon{color:#79819a;z-index:1}
+.application .sidebar-theme-toggle[aria-pressed="true"]:after{transform:translateX(31px)}
+.application .sidebar-theme-toggle[aria-pressed="true"] .theme-moon{color:#fff}
+.application.workspace-dark,.application.workspace-dark .app-content{background:#111319!important;color:#e6e8f1!important}
+.application.workspace-dark .sidebar{background:#0e1015!important;color:#fafafa!important;border-right-color:#282a33!important}
+.application.workspace-dark .sidebar .logo,.application.workspace-dark .sidebar .workspace-label{color:#f1f2f8!important}
+.application.workspace-dark .workspace-card{background:#1a1c24!important;border-color:#2b2f39!important;color:#f2f3f9!important}
+.application.workspace-dark .sidebar .nav-link{color:#e3e4eb!important}
+.application.workspace-dark .sidebar .nav-link:hover{background:#252834!important;color:white!important}
+.application.workspace-dark .sidebar .navicon.lp-icon-3d{background:#22252e!important;border-color:#333743!important;color:#daddf1!important}
+.application.workspace-dark .sidebar .nav-link.active .navicon.lp-icon-3d{background:rgba(255,255,255,.14)!important;color:#fff!important}
+.application.workspace-dark .sidebar-design-head{color:#8a8e9c}
+.application.workspace-dark .sidebar-theme-toggle{background:#20222a;border-color:#333742}
+.application.workspace-dark .sidebar-bottom{border-color:#2c303b!important}
+.application.workspace-dark .sidebar-logout{color:#e3e5ec!important}
+.application.workspace-dark .app-page-head h1,.application.workspace-dark .app-page-head p,.application.workspace-dark .app-breadcrumb{color:#eef1f7!important}
+.application.workspace-dark .panel,.application.workspace-dark .stat-panel,.application.workspace-dark .stage,.application.workspace-dark .billing-plan{background:#1c1e26!important;border-color:#303440!important;color:#e8eaf0!important;box-shadow:0 5px 0 #14161c!important}
+.application.workspace-dark .panel h2,.application.workspace-dark .panel h3,.application.workspace-dark .stat-panel strong,.application.workspace-dark .billing-plan strong{color:#f3f4f8!important}
+.application.workspace-dark .data-table th{background:#252936!important;color:#ccd1de!important}
+.application.workspace-dark .data-table td{border-color:#30333e!important;color:#eceef3!important}
+.application.workspace-dark .pipeline-card{background:#252832!important;border-color:#353845!important;color:#eceef5!important}
+.application.workspace-dark .mobile-app-header,.application.workspace-dark .mobile-app-menu{background:#191c25!important;color:#f5f5f5!important}
