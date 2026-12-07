@@ -1306,3 +1306,19 @@ body:has(.nova:not(.hidden)){background:#111b34!important;color:#f5f6ff!importan
  .application .app-content{width:100%!important;flex:1 1 auto!important;min-height:0!important;padding-top:27px!important}
 }
 @media(max-width:900px){.application .orbiqra-desktop-topbar{display:none!important}}
+
+/* ORBIQRA LEAD FILTER CONTROLS — replace harsh white fill, preserve text colors */
+.application .toolbar #search-input,
+.application .toolbar #stage-filter{
+ background:#b6c8e5!important;
+ background-image:none!important;
+ border:1px solid #819dce!important;
+ box-shadow:inset 0 1px 0 #d8e4fa55,0 5px 16px #0c183120!important;
+}
+.application .toolbar #search-input:focus,
+.application .toolbar #stage-filter:focus{
+ border-color:#8e87ed!important;
+ outline:2px solid #8e87ed44!important;
+ outline-offset:1px!important;
+}
+.application .toolbar #stage-filter option{background:#b6c8e5!important}
