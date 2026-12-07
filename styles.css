@@ -1033,3 +1033,52 @@ body:has(.nova:not(.hidden)){background:#111b34!important;color:#f5f6ff!importan
 @media(max-width:760px){.nova-stage{height:410px!important;padding:9px!important;margin-top:55px!important}.nova-screen{transform:none!important}.nova-stage:hover .nova-screen{transform:none!important}}
 @media(max-width:460px){.nova-stage{height:325px!important;padding:6px!important;border-radius:15px!important}}
 @media(prefers-reduced-motion:reduce){.nova .nova-float{animation:none!important}.nova .nova-screen{transition:none!important}}
+
+/* HERO TWO-COLUMN COMPOSITION — narrative left, live product illustration right */
+@media(min-width:921px){
+ .website.nova .nova-hero.nova-hero-split{display:grid!important;grid-template-columns:minmax(0,0.91fr) minmax(0,1.09fr)!important;column-gap:clamp(36px,4.5vw,76px)!important;row-gap:0!important;align-items:center!important;min-height:720px!important;padding:104px clamp(30px,5vw,82px) 84px!important;max-width:1480px!important;text-align:left!important}
+ .website.nova .nova-hero-split .nova-hero-intro{grid-column:1;grid-row:1;max-width:600px!important;width:100%!important;margin:0!important;align-self:center;text-align:left!important}
+ .website.nova .nova-hero-split .nova-overline{justify-content:flex-start!important;text-align:left!important}
+ .website.nova .nova-hero-split h1{font-size:clamp(53px,5.3vw,78px)!important;line-height:1.08!important;margin:24px 0!important;letter-spacing:-.068em!important}
+ .website.nova .nova-hero-split .nova-hero-intro>p{font-size:clamp(14px,1.3vw,16px)!important;line-height:1.85!important;max-width:480px!important;margin:0!important;text-align:left!important}
+ .website.nova .nova-hero-split .nova-hero-actions{justify-content:flex-start!important;flex-wrap:wrap!important;margin:32px 0 0!important;gap:12px!important}
+ .website.nova .nova-hero-split .nova-stage{grid-column:2;grid-row:1;width:100%!important;max-width:none!important;height:440px!important;margin:0!important;padding:11px!important;align-self:center;min-width:0!important;perspective:1200px}
+ .website.nova .nova-hero-split .nova-screen{grid-template-columns:54px minmax(0,1fr)!important;transform:rotateX(2deg) rotateY(-3deg)!important;transform-origin:center!important}
+ .website.nova .nova-hero-split .nova-screen-sidebar{gap:14px!important;padding:17px 0!important;font-size:16px!important}
+ .website.nova .nova-hero-split .nova-screen-brand{width:29px!important;height:29px!important;margin-bottom:9px!important}
+ .website.nova .nova-hero-split .nova-screen-main{padding:14px 18px!important;min-width:0}
+ .website.nova .nova-hero-split .nova-screen-head{padding:17px 0 15px!important}
+ .website.nova .nova-hero-split .nova-screen-head h2{font-size:clamp(19px,2vw,27px)!important}
+ .website.nova .nova-hero-split .nova-screen-metrics{gap:7px!important}
+ .website.nova .nova-hero-split .nova-screen-metrics>div{padding:9px!important;min-height:72px!important}
+ .website.nova .nova-hero-split .nova-screen-metrics strong{font-size:21px!important}
+ .website.nova .nova-hero-split .nova-screen-pipeline{margin-top:16px!important}
+ .website.nova .nova-hero-split .nova-screen-columns{gap:7px!important}
+ .website.nova .nova-hero-split .nova-screen-columns>div{padding:9px 6px!important;min-height:130px!important}
+ .website.nova .nova-hero-split .nova-screen-columns article{padding:8px!important}
+ .website.nova .nova-hero-split .nova-float-top{top:26px!important;right:-20px!important}
+ .website.nova .nova-hero-split .nova-float-bottom{bottom:26px!important;left:-18px!important}
+ .website.nova .nova-hero-split .nova-float{padding:10px 12px!important}
+ .website.nova .nova-hero-split .nova-preview-disclaimer{grid-column:2;grid-row:2;margin:18px 0 0!important;text-align:center!important}
+ .website.nova .nova-hero-split .nova-scroll-cue{grid-column:1 / -1;grid-row:3;margin:38px auto 0!important}
+}
+@media(min-width:921px) and (max-width:1110px){
+ .website.nova .nova-hero-split .nova-stage{height:395px!important}
+ .website.nova .nova-hero-split .nova-screen-sidebar{gap:9px!important}
+ .website.nova .nova-hero-split .nova-screen-main{padding:11px!important}
+ .website.nova .nova-hero-split .nova-screen-head{padding:9px 0!important}
+ .website.nova .nova-hero-split .nova-screen-columns>div{min-height:112px!important}
+ .website.nova .nova-hero-split .nova-float{max-width:175px!important}
+}
+@media(max-width:920px){
+ .website.nova .nova-hero.nova-hero-split{display:flex!important;flex-direction:column!important;align-items:stretch!important;text-align:center!important;padding-top:68px!important}
+ .website.nova .nova-hero-split .nova-hero-intro{width:100%!important;margin:0 auto!important}
+ .website.nova .nova-hero-split .nova-hero-actions{justify-content:center!important}
+ .website.nova .nova-hero-split .nova-stage{width:min(100%,650px)!important;margin:60px auto 0!important}
+ .website.nova .nova-hero-split .nova-preview-disclaimer{margin:29px 0 0!important}
+}
+@media(max-width:460px){
+ .website.nova .nova-hero.nova-hero-split{padding:50px 16px 40px!important}
+ .website.nova .nova-hero-split h1{font-size:clamp(43px,12vw,53px)!important}
+ .website.nova .nova-hero-split .nova-stage{margin-top:48px!important}
+}
