@@ -1591,3 +1591,25 @@ html::-webkit-scrollbar,body::-webkit-scrollbar,
    font-weight:700!important;
  }
 }
+
+
+/* ORBIQRA 3D MOTION — solid palette, interactive depth, reduced-motion safe */
+.website.nova .nova-hero-split .nova-stage{perspective:1050px!important;perspective-origin:50% 46%!important;transform-style:preserve-3d!important;isolation:isolate!important}
+.website.nova .nova-hero-split .nova-stage .nova-screen{transform:rotateX(var(--oq-tilt-x,3deg)) rotateY(var(--oq-tilt-y,-5deg)) translateZ(14px)!important;transform-style:preserve-3d!important;backface-visibility:hidden!important;transform-origin:center!important;transition:transform .2s ease,box-shadow .3s ease!important;box-shadow:0 29px 0 #142340,0 44px 66px #040b21a0!important;will-change:transform!important}
+.website.nova .nova-hero-split .nova-screen-main,.website.nova .nova-hero-split .nova-screen-sidebar{transform:translateZ(8px)!important;transform-style:preserve-3d!important}
+.website.nova .nova-screen-metrics>div,.website.nova .nova-screen-columns article{transform:translateZ(12px)!important;transition:transform .25s ease,box-shadow .25s ease!important;box-shadow:0 5px 0 #172641,0 10px 18px #06102783!important}
+.website.nova .nova-screen-metrics>div:hover,.website.nova .nova-screen-columns article:hover{transform:translateZ(20px) translateY(-3px)!important;box-shadow:0 8px 0 #172641,0 16px 24px #061027a6!important}
+.website.nova .nova-hero-split .nova-float{animation:orbiqra-hover-float 5s ease-in-out infinite!important;box-shadow:0 9px 0 #12243d,0 24px 35px #07112688!important}
+.website.nova .nova-hero-split .nova-float-bottom{animation-delay:-2.5s!important}
+.website.nova .nova-orbit{border-color:#597bb1!important;opacity:.38!important;animation:orbiqra-ring-drift 13s ease-in-out infinite alternate!important}
+.website.nova .nova-orbit.orbit-two{animation-delay:-5s!important}
+@keyframes orbiqra-hover-float{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(0,-10px,0)}}
+@keyframes orbiqra-ring-drift{0%{opacity:.22;transform:rotate(-20deg) translateY(0)}100%{opacity:.46;transform:rotate(-15deg) translateY(-10px)}}
+@media(hover:hover) and (min-width:701px){
+.application .stat-panel:hover,.application .ai-metric:hover,.website.nova .nova-plan:hover,.website.nova .nova-feature-visual-card:hover{transform:perspective(800px) translateY(-5px) rotateX(2deg) rotateY(-2deg)!important;box-shadow:0 8px 0 #13223e,0 22px 32px #040b1f80!important}
+.application .pipeline-card:hover{transform:translateY(-4px)!important;box-shadow:0 6px 0 #172742,0 15px 24px #070f2380!important}
+}
+.website.nova .nova-primary,.website.nova .nova-nav-cta,.website.nova .nova-plan-button{transition:transform .2s ease,box-shadow .2s ease!important}
+.website.nova .nova-primary:hover,.website.nova .nova-nav-cta:hover,.website.nova .nova-plan-button:hover{transform:translateY(-3px)!important;box-shadow:0 5px 0 #b48a38,0 13px 19px #040c2377!important}
+@media(max-width:920px){.website.nova .nova-hero-split .nova-stage .nova-screen{transform:none!important;will-change:auto!important}.website.nova .nova-hero-split .nova-float{animation:none!important}}
+@media(prefers-reduced-motion:reduce){.website.nova .nova-hero-split .nova-screen,.website.nova .nova-hero-split .nova-float,.website.nova .nova-orbit,.application .stat-panel,.application .ai-metric,.application .pipeline-card{animation:none!important;transition:none!important;transform:none!important;will-change:auto!important}}
