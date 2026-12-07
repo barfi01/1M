@@ -41,3 +41,10 @@ a{color:#2458ec}a:hover{color:#1647d2}a:focus-visible{outline-color:#2458ec}
 @media(max-width:880px){.content-layout{grid-template-columns:1fr;gap:15px}.sidebar{position:static;flex-direction:row;flex-wrap:wrap}}
 @media(max-width:580px){.intro{padding:48px 0 62px}.paper{padding:21px}.content-layout{margin-top:-20px}.topbar nav a{font-size:12px}}
 @media(prefers-reduced-motion:reduce){a,.header-action,.email-button{transition:none!important}}
+
+
+/* Orbiqra legal pages: solid surfaces, no white cards or gradient backgrounds */
+body{background-color:#111b34!important;background-image:none!important}
+header,footer,main,article,section,.legal-card,.legal-panel,.legal-content,.legal-shell{background-image:none!important}
+.legal-card,.legal-panel,.legal-content,article,main{background-color:#243453!important}
+input,select,textarea{background-color:#b5c5e4!important;background-image:none!important}
