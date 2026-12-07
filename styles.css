@@ -1391,3 +1391,98 @@ body:has(.nova:not(.hidden)){background:#111b34!important;color:#f5f6ff!importan
 .auth-view .auth-card input,.auth-view .auth-card select,.auth-view .auth-card textarea,
 .auth-view .field input,.auth-view .field select{background:var(--oq-solid-control)!important;background-image:none!important}
 .auth-view .button-accent,.auth-view button[type=submit]{background:var(--oq-solid-yellow)!important}
+
+
+/* ORBIQRA CARD DESIGN V3 — restrained solid surfaces, soft depth, uniform spacing */
+:root{
+ --oq-card-base:#243453;
+ --oq-card-raised:#2b3c5d;
+ --oq-card-blue:#304d91;
+ --oq-card-purple:#44356f;
+ --oq-card-outline:#52698f;
+ --oq-card-radius:18px;
+}
+/* Default cards use one solid background; no multicolor top line or pseudo-stripes */
+.application .stat-panel,.application .panel,.application .stage,
+.application .pipeline-card,.application .billing-plan,
+.application .ai-panel,.application .ai-compose,.application .ai-metric,
+.application .workspace-card,.application .settings-card,
+.website.nova .nova-plan,.website.nova .nova-faq-items details,
+.website.nova .nova-feature-visual-card,
+.website.nova .nova-screen-metrics>div{
+ position:relative!important;
+ overflow:hidden!important;
+ background-color:var(--oq-card-base)!important;
+ background-image:none!important;
+ border:1px solid var(--oq-card-outline)!important;
+ border-radius:var(--oq-card-radius)!important;
+ box-shadow:0 12px 30px rgba(6,14,35,.16)!important;
+}
+.application .stat-panel::before,.application .stat-panel::after,
+.application .panel::before,.application .panel::after,
+.application .billing-plan::before,.application .billing-plan::after,
+.application .ai-metric::before,.application .ai-metric::after,
+.website.nova .nova-plan::before,.website.nova .nova-plan::after{
+ background:none!important;
+ border-top:0!important;
+ box-shadow:none!important;
+}
+/* Metrics: equal heights, legible hierarchy, no decorative rainbow strips */
+.application .stat-grid{gap:16px!important;align-items:stretch!important}
+.application .stat-panel{padding:23px 21px!important;min-height:157px!important;display:flex!important;flex-direction:column!important;justify-content:space-between!important;gap:10px!important}
+.application .stat-panel:nth-child(n){background:var(--oq-card-base)!important}
+.application .stat-panel .stat-icon{width:39px!important;height:39px!important;min-width:39px!important;border-radius:11px!important;background:var(--oq-card-blue)!important;border:1px solid #627eaf!important;box-shadow:none!important;display:flex!important;align-items:center!important;justify-content:center!important}
+.application .stat-panel strong{font-size:clamp(26px,2.6vw,35px)!important;font-weight:800!important;line-height:1.13!important;letter-spacing:-.055em!important}
+.application .stat-panel>span:not(.stat-icon){font-size:13px!important;letter-spacing:0!important}
+.application .stat-panel small{font-size:12px!important;line-height:1.45!important}
+.application .panel{padding:24px!important;margin-bottom:18px!important}
+.application .panel-title{display:flex!important;gap:14px!important;align-items:flex-start!important;justify-content:space-between!important;margin-bottom:18px!important}
+.application .panel-title h2{font-size:18px!important;letter-spacing:-.035em!important;line-height:1.3!important}
+.application .panel-title p{font-size:13px!important;line-height:1.6!important;margin-top:5px!important}
+/* Pipeline and AI modules use distinct single-tone card families */
+.application .stage,.application .pipeline-card{background:var(--oq-card-raised)!important}
+.application .pipeline-card{padding:16px!important;border-radius:13px!important;box-shadow:none!important}
+.application .stage{padding:14px!important;min-width:0!important}
+.application .ai-metric:nth-child(n),.application .ai-panel,.application .ai-compose{background:var(--oq-card-base)!important}
+.application .ai-metric{padding:20px 19px!important;min-height:120px!important}
+.application .ai-banner{background:var(--oq-card-purple)!important;border:1px solid #7066a7!important;border-radius:20px!important;box-shadow:0 15px 35px #0a123b24!important}
+.application .ai-banner::after,.application .billing-plan-glow{display:none!important}
+.application .ai-action,.application .ai-lead-row{border-bottom:1px solid #52698f7b!important}
+/* Pricing cards — simple solid fills, consistent button alignment */
+.website.nova .nova-plan{padding:29px 27px!important;min-height:500px!important;display:flex!important;flex-direction:column!important;gap:8px!important}
+.website.nova .nova-plan:not(.nova-plan-featured){background:var(--oq-card-base)!important}
+.website.nova .nova-plan-featured,
+.website.nova .nova-pricing .nova-plan-featured{background:var(--oq-card-purple)!important;border-color:#7368aa!important}
+.website.nova .nova-plan .nova-plan-button{margin-top:auto!important;border-radius:11px!important;min-height:47px!important}
+.website.nova .nova-feature-primary{background:var(--oq-card-blue)!important;border-color:#637bb0!important}
+.website.nova .nova-feature-secondary{background:var(--oq-card-purple)!important;border-color:#7368aa!important}
+.website.nova .nova-feature-primary,.website.nova .nova-feature-secondary{border-radius:23px!important;overflow:hidden!important;box-shadow:0 17px 35px #08142a22!important}
+.website.nova .nova-feature-visual-card{padding:22px!important;border-radius:15px!important;box-shadow:0 10px 24px #0e153324!important}
+.website.nova .nova-faq-items details{margin-bottom:11px!important;padding:0 18px!important;box-shadow:none!important}
+/* Consistent table and profile cards */
+.application .workspace-card{border-radius:14px!important;box-shadow:none!important}
+.application .data-table{border-collapse:separate!important;border-spacing:0!important}
+.application .data-table tbody tr:hover{background:#2b3c5d!important}
+.application .billing-plan{padding:24px!important;min-height:340px!important}
+@media(hover:hover){
+ .application .stat-panel,.application .panel,.application .ai-metric,
+ .website.nova .nova-plan,.website.nova .nova-feature-visual-card{
+ transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease!important
+ }
+ .application .stat-panel:hover,.application .ai-metric:hover,
+ .website.nova .nova-plan:hover{
+ transform:translateY(-3px)!important;
+ border-color:#7891be!important;
+ box-shadow:0 17px 38px #060e2370!important
+ }
+}
+@media(max-width:700px){
+ .application .stat-grid,.application .ai-metrics{gap:11px!important}
+ .application .stat-panel{padding:16px!important;min-height:132px!important}
+ .application .panel{padding:17px!important}
+ .website.nova .nova-plan{padding:23px 20px!important;min-height:0!important}
+}
+@media(prefers-reduced-motion:reduce){
+ .application .stat-panel,.application .panel,.application .ai-metric,
+ .website.nova .nova-plan{transition:none!important}
+}
