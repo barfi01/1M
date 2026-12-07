@@ -885,3 +885,6 @@ body:has(.nova:not(.hidden)){background:#0b2632!important;color:#eff7fa!importan
 .auth-view .auth-card .info-box{background:#e1eff2!important;color:#416878!important;border-color:#c8e1e8!important}
 .auth-view .auth-switch a,.auth-view .auth-card a{color:#246d88!important}
 @media(max-width:650px){.auth-view .auth-wrap{gap:24px!important}.auth-view .auth-intro h1{font-size:45px!important}.auth-view .auth-card{padding:24px!important}}
+
+/* ORBIQRA — responsive custom orbital Q brandmark */
+.orbiqra-symbol{width:100%;height:100%;display:block;overflow:visible}.nova-brand-mark{width:40px;height:40px;border:0!important;transform:none!important;padding:2px}.nova-brand-mark .orbiqra-symbol{filter:drop-shadow(0 0 5px #75d7ee38)}.nova-logo-ai{display:none}.nova-screen-brand{border:none!important;padding:2px}.nova-app-rail-logo{border:1px solid #79bacb70!important;padding:7px}.logo-icon{padding:6px!important}.logo-icon .orbiqra-symbol{display:block}.auth-view .logo-ai,.application .logo-ai{display:none}
