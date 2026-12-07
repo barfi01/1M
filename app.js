@@ -256,14 +256,14 @@ if(glassStage && window.matchMedia && !window.matchMedia('(prefers-reduced-motio
       const rect=glassStage.getBoundingClientRect();
       const x=((evt.clientX-rect.left)/rect.width-.5)*2;
       const y=((evt.clientY-rect.top)/rect.height-.5)*2;
-      glassStage.style.setProperty('--gl-pointer-x',String(x));
-      glassStage.style.setProperty('--gl-pointer-y',String(y));
+      glassStage.style.setProperty('--gl-shift-x',`${(x*8).toFixed(1)}px`);
+      glassStage.style.setProperty('--gl-shift-y',`${(y*5).toFixed(1)}px`);
       raf=0;
     });
   },{passive:true});
   glassStage.addEventListener('pointerleave',()=>{
-    glassStage.style.setProperty('--gl-pointer-x','0');
-    glassStage.style.setProperty('--gl-pointer-y','0');
+    glassStage.style.setProperty('--gl-shift-x','0px');
+    glassStage.style.setProperty('--gl-shift-y','0px');
   });
 }
 
