@@ -1262,3 +1262,29 @@ body:has(.nova:not(.hidden)){background:#111b34!important;color:#f5f6ff!importan
  .application .nova-app-sidebar-main .sidebar-bottom>span{padding:0 10px!important;font-size:10px!important;color:#869bbd!important}
 }
 @media(max-width:900px){.application .sidebar{display:none!important}}
+
+
+/* ORBIQRA COLLAPSIBLE SIDEBAR — rail when closed, detailed menu when expanded */
+@media(min-width:901px){
+ .application .sidebar#orbiqra-collapsible-sidebar{position:sticky!important;top:0!important;flex:0 0 72px!important;width:72px!important;min-width:72px!important;max-width:72px!important;height:100vh!important;overflow:hidden!important;transition:width .22s ease,min-width .22s ease,max-width .22s ease!important;display:flex!important;flex-direction:column!important;background:#111d35!important;border-right:1px solid #395074!important}
+ .application .sidebar#orbiqra-collapsible-sidebar.orbiqra-expanded{flex-basis:254px!important;width:254px!important;min-width:254px!important;max-width:254px!important;background:#182743!important}
+ .application #orbiqra-collapsible-sidebar .orbiqra-collapsed-rail{display:flex!important;align-items:center!important;flex-direction:column!important;gap:10px!important;box-sizing:border-box!important;padding:22px 9px 19px!important;height:100%!important;width:100%!important;overflow:hidden!important}
+ .application #orbiqra-collapsible-sidebar.orbiqra-expanded .orbiqra-collapsed-rail{display:none!important}
+ .application #orbiqra-collapsible-sidebar .orbiqra-rail-toggle{width:49px!important;height:49px!important;flex:0 0 49px!important;display:flex!important;align-items:center!important;justify-content:center!important;border:1px solid #6686bc70!important;border-radius:14px!important;padding:8px!important;background:#213759!important;cursor:pointer!important;margin-bottom:21px!important;transition:background .15s ease,transform .15s ease!important}
+ .application #orbiqra-collapsible-sidebar .orbiqra-rail-toggle svg{width:100%!important;height:100%!important;display:block!important}
+ .application #orbiqra-collapsible-sidebar .orbiqra-rail-toggle:hover{background:#2d4775!important;transform:translateY(-2px)!important}
+ .application #orbiqra-collapsible-sidebar .orbiqra-collapsed-rail>a{height:46px!important;width:46px!important;flex:0 0 46px!important;display:flex!important;align-items:center!important;justify-content:center!important;border:1px solid transparent!important;border-radius:12px!important;color:#a7bfdf!important;text-decoration:none!important;font-size:24px!important;line-height:1!important;transition:background .15s ease,color .15s ease!important}
+ .application #orbiqra-collapsible-sidebar .orbiqra-collapsed-rail>a:hover{background:#314772!important;color:#fff!important;border-color:#6786bc44!important}
+ .application #orbiqra-collapsible-sidebar .orbiqra-rail-spacer{flex:1!important;min-height:10px!important}
+ .application #orbiqra-collapsible-sidebar .nova-app-sidebar-main{display:none!important}
+ .application #orbiqra-collapsible-sidebar.orbiqra-expanded .nova-app-sidebar-main{display:flex!important;flex-direction:column!important;height:100%!important;width:100%!important;min-width:0!important;min-height:0!important;overflow:hidden!important;padding:23px 13px 15px!important}
+ .application #orbiqra-collapsible-sidebar .orbiqra-sidebar-close{display:flex!important;align-items:center!important;justify-content:center!important;position:absolute!important;z-index:4!important;right:16px!important;top:28px!important;width:34px!important;height:34px!important;border:1px solid #7184a65c!important;border-radius:9px!important;background:#293d5f!important;color:#f6f8ff!important;font-size:28px!important;line-height:1!important;cursor:pointer!important}
+ .application #orbiqra-collapsible-sidebar .orbiqra-sidebar-close:hover{background:#45618a!important}
+ .application #orbiqra-collapsible-sidebar .nova-app-sidebar-main>.logo{max-width:175px!important;margin-bottom:25px!important}
+ .application #orbiqra-collapsible-sidebar .nova-app-sidebar-main .app-nav{overflow-y:auto!important;overflow-x:hidden!important;scrollbar-width:none!important;-ms-overflow-style:none!important}
+ .application #orbiqra-collapsible-sidebar .nova-app-sidebar-main .app-nav::-webkit-scrollbar{display:none!important;width:0!important}
+}
+@media(max-width:900px){
+ .application #orbiqra-collapsible-sidebar{display:none!important}
+}
+@media(prefers-reduced-motion:reduce){.application #orbiqra-collapsible-sidebar{transition:none!important}}
