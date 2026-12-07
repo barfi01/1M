@@ -1677,3 +1677,120 @@ html::-webkit-scrollbar,body::-webkit-scrollbar,
 @media(prefers-reduced-motion:reduce){
  .application #orbiqra-collapsible-sidebar .orbiqra-collapsed-rail>a{transition:none!important;transform:none!important}
 }
+
+
+/* ORBIQRA ANIMATED DAY/NIGHT THEME SWITCH — original UI, not iframe UI */
+.application #sidebar-theme-toggle.sidebar-theme-toggle{
+ width:82px!important;height:40px!important;min-width:82px!important;
+ border-radius:24px!important;padding:5px 10px!important;
+ background:#344f79!important;border:1px solid #7a98bf!important;
+ box-shadow:inset 0 3px 7px #081b385c,0 5px 11px #07112958!important;
+ transform:scale(.85)!important;
+ position:relative!important;isolation:isolate!important;
+ transition:background-color .42s ease,box-shadow .42s ease!important;
+}
+.application #sidebar-theme-toggle.sidebar-theme-toggle::after{
+ content:""!important;position:absolute!important;z-index:0!important;
+ left:4px!important;top:4px!important;width:30px!important;height:30px!important;
+ border-radius:50%!important;background:#ffe18d!important;
+ box-shadow:inset -4px -4px 0 #e9b95f,0 3px 7px #030e2366!important;
+ transform:translateX(0) rotate(0deg)!important;
+ transition:transform .46s cubic-bezier(.2,1.5,.35,1),background-color .3s ease,box-shadow .3s ease!important;
+}
+.application #sidebar-theme-toggle.sidebar-theme-toggle .theme-sun,
+.application #sidebar-theme-toggle.sidebar-theme-toggle .theme-moon{
+ z-index:1!important;position:relative!important;
+ font-size:18px!important;line-height:1!important;
+ transition:transform .4s ease,opacity .3s ease!important;
+}
+.application.workspace-dark #sidebar-theme-toggle.sidebar-theme-toggle{background:#12213e!important;border-color:#51689a!important;box-shadow:inset 0 3px 8px #030a22a8,0 5px 11px #030a2254!important}
+.application.workspace-dark #sidebar-theme-toggle.sidebar-theme-toggle::after{
+ transform:translateX(42px) rotate(180deg)!important;
+ background:#c9d8fb!important;box-shadow:inset -6px -4px 0 #8094c9,0 3px 7px #030e2399!important;
+}
+.application #sidebar-theme-toggle.sidebar-theme-toggle .theme-sun{color:#eaaa28!important}
+.application.workspace-dark #sidebar-theme-toggle.sidebar-theme-toggle .theme-sun{opacity:.62!important}
+.application #sidebar-theme-toggle.sidebar-theme-toggle .theme-moon{color:#c9d8fb!important}
+.application.workspace-light #sidebar-theme-toggle.sidebar-theme-toggle .theme-moon{opacity:.55!important}
+/* Functional light mode colors: override the dark-only global solid palette. */
+.application.workspace-light,.application.workspace-light .app-column,
+.application.workspace-light .app-content{background:#ebf1f9!important;color:#253853!important}
+.application.workspace-light .orbiqra-desktop-topbar{background:#e2eaf7!important;border-color:#bdcce1!important;color:#233857!important}
+.application.workspace-light .orbiqra-desktop-topbar-left,
+.application.workspace-light .orbiqra-desktop-topbar-left strong,
+.application.workspace-light .orbiqra-desktop-topbar-right{color:#253853!important}
+.application.workspace-light .app-page-head h1,
+.application.workspace-light .app-page-head p,
+.application.workspace-light .app-breadcrumb{color:#253853!important}
+.application.workspace-light #orbiqra-collapsible-sidebar,
+.application.workspace-light #orbiqra-collapsible-sidebar.orbiqra-expanded,
+.application.workspace-light #orbiqra-collapsible-sidebar .nova-app-sidebar-main{
+ background:#d9e5f6!important;border-color:#a5b8d4!important;color:#263b5f!important
+}
+.application.workspace-light #orbiqra-collapsible-sidebar .orbiqra-collapsed-rail>a,
+.application.workspace-light #orbiqra-collapsible-sidebar .orbiqra-rail-toggle,
+.application.workspace-light #orbiqra-collapsible-sidebar .orbiqra-sidebar-close{
+ background:#c8d8ee!important;border-color:#8da6cb!important;color:#203963!important;
+ box-shadow:0 3px 0 #a7bada,0 8px 14px #38547b31!important
+}
+.application.workspace-light #orbiqra-collapsible-sidebar .orbiqra-collapsed-rail .oq-rail-outline,
+.application.workspace-light #orbiqra-collapsible-sidebar .nova-app-sidebar-main .glass-outline-svg{stroke:#294c85!important;filter:drop-shadow(1px 1px 0 #8fa8d2)!important}
+.application.workspace-light #orbiqra-collapsible-sidebar .nova-app-sidebar-main .logo,
+.application.workspace-light #orbiqra-collapsible-sidebar .nova-app-sidebar-main .orbiqra-wordmark,
+.application.workspace-light #orbiqra-collapsible-sidebar .nova-app-sidebar-main .workspace-card strong,
+.application.workspace-light #orbiqra-collapsible-sidebar .nova-app-sidebar-main .workspace-card small,
+.application.workspace-light #orbiqra-collapsible-sidebar .nova-app-sidebar-main .sidebar-design-head,
+.application.workspace-light #orbiqra-collapsible-sidebar .nova-app-sidebar-main .nova-nav-group-title,
+.application.workspace-light #orbiqra-collapsible-sidebar .nova-app-sidebar-main .nav-link,
+.application.workspace-light #orbiqra-collapsible-sidebar .nova-app-sidebar-main .sidebar-bottom>span{color:#253853!important}
+.application.workspace-light #orbiqra-collapsible-sidebar .nova-app-sidebar-main .workspace-card,
+.application.workspace-light #orbiqra-collapsible-sidebar .nova-app-sidebar-main .navicon.lp-icon-3d{
+ background:#c5d5ed!important;border-color:#a2b7d5!important
+}
+.application.workspace-light #orbiqra-collapsible-sidebar .nova-app-sidebar-main .nav-link.active{
+ background:#3d60ac!important;color:#fff!important
+}
+.application.workspace-light #orbiqra-collapsible-sidebar .nova-app-sidebar-main .nav-link.active>span{color:#fff!important}
+.application.workspace-light #orbiqra-collapsible-sidebar .nova-app-sidebar-main .nav-link:hover:not(.active){background:#b6c9e5!important}
+.application.workspace-light .panel,.application.workspace-light .stat-panel,
+.application.workspace-light .stage,.application.workspace-light .pipeline-card,
+.application.workspace-light .billing-plan,.application.workspace-light .modal,
+.application.workspace-light .settings-card,.application.workspace-light .ai-panel,
+.application.workspace-light .ai-metric,.application.workspace-light .ai-compose,
+.application.workspace-light .nova-plan{
+ background:#dce6f4!important;border-color:#aebfda!important;color:#253853!important;
+ box-shadow:0 12px 30px #5a719727!important
+}
+.application.workspace-light .panel h2,.application.workspace-light .panel h3,
+.application.workspace-light .stat-panel strong,.application.workspace-light .panel-title,
+.application.workspace-light .ai-metric strong,
+.application.workspace-light .data-table td,
+.application.workspace-light .data-table th{color:#253853!important}
+.application.workspace-light .data-table thead,.application.workspace-light .data-table th{background:#cbd8eb!important}
+.application.workspace-light .toolbar input,.application.workspace-light .toolbar select,
+.application.workspace-light .field input,.application.workspace-light .field select,
+.application.workspace-light .field textarea,
+.application.workspace-light input:not([type=checkbox]):not([type=radio]),
+.application.workspace-light select,.application.workspace-light textarea{
+ background:#c5d5ed!important;border-color:#a2b7d5!important;color:#253853!important
+}
+.application.workspace-light .ai-banner{background:#55467b!important}
+.application.workspace-light .stat-panel .stat-icon{background:#4466a4!important}
+.application.workspace-light .mobile-app-header,.application.workspace-light .mobile-app-menu{background:#d4e0f0!important}
+.application.workspace-light .mobile-app-menu a{color:#253853!important}
+.application.workspace-light .app-content,.application.workspace-light .app-column,
+.application.workspace-light .panel,.application.workspace-light .stat-panel{
+ transition:background-color .38s ease,color .38s ease,border-color .38s ease!important
+}
+.application .orbiqra-appearance-panel{grid-column:1/-1!important}
+.application .orbiqra-appearance-actions{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.application .orbiqra-appearance-actions>span{font-size:12px;opacity:.8}
+.application .orbiqra-theme-reference{margin-top:22px;border-top:1px solid #6b7da344;padding-top:15px}
+.application .orbiqra-theme-reference summary{cursor:pointer;font-size:13px;font-weight:700}
+.application .orbiqra-theme-embed{display:flex;justify-content:center;padding:17px 0 0}
+.application .orbiqra-theme-embed iframe{display:block;max-width:100%;border:0;border-radius:12px;background:#1a2740}
+@media(prefers-reduced-motion:reduce){
+ .application #sidebar-theme-toggle.sidebar-theme-toggle,
+ .application #sidebar-theme-toggle.sidebar-theme-toggle::after,
+ .application .app-column,.application .app-content{transition:none!important}
+}
