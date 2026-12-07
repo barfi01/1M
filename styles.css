@@ -436,7 +436,7 @@
  backdrop-filter:blur(12px);transform:translate3d(28px,40px,-27px) rotateY(-10deg) rotateX(2deg) scale(.98);
  filter:saturate(.8) brightness(.84) blur(.45px);transition:transform .8s cubic-bezier(.2,.8,.2,1),filter .8s
 }
-.lp-hero-stage:hover .lp-dashboard{transform:translate3d(calc(27px + var(--gl-pointer-x,0)*5px),34px,-16px) rotateY(-6deg) scale(.99);filter:saturate(.95) brightness(.93)}
+.lp-hero-stage:hover .lp-dashboard{transform:translate3d(31px,34px,-16px) rotateY(-6deg) scale(.99);filter:saturate(.95) brightness(.93)}
 .lp-dash-content{background:rgba(243,244,244,.93)}
 .lp-dash-rail{background:linear-gradient(160deg,#2d3341,#4a4b5c)}
 .lp-dash-metrics>div{background:rgba(255,255,255,.68)}
@@ -662,3 +662,119 @@
 .auth-view .auth-intro h1{color:#fff6f0;text-shadow:0 14px 34px #0005}
 .auth-view .auth-intro p{color:#e7dae6}
 .auth-view .auth-home{color:#f3e9f2}
+
+
+/* GLASS RESPONSIVE POLISH: floating pricing icons, durable mobile layouts */
+.application .billing-plan-top{display:flex;align-items:center;justify-content:space-between;gap:10px;position:relative;z-index:1;margin-bottom:9px}
+.application .billing-plan-icon{display:grid;place-items:center;width:55px;height:55px;background:linear-gradient(145deg,#fffdfb,#ded7f6);border:1px solid #fff;border-radius:18px;box-shadow:inset 0 1px #fff,0 10px 21px #4b436632;color:#655caa;transform:perspective(200px) rotateX(9deg)}
+.application .billing-tier-agency .billing-plan-icon{background:linear-gradient(140deg,#fafffd,#d0f0e7);color:#488985}
+.application .billing-plan-status{font-size:9px;color:#5e547f;background:#ffffffa8;border:1px solid #ffffffd2;border-radius:20px;padding:7px 9px;letter-spacing:1.2px;font-weight:800}
+.application .billing-plan-glow{position:absolute;right:-95px;top:-105px;width:230px;height:230px;pointer-events:none;background:radial-gradient(circle,#a5a0f14f,transparent 70%);filter:blur(15px)}
+.application .billing-tier-agency .billing-plan-glow{background:radial-gradient(circle,#77d9d461,transparent 70%)}
+.application .billing-plan .price-name,.application .billing-plan .billing-price,.application .billing-plan .subtle-note{position:relative;z-index:1}
+.application .stat-icon.lp-icon-3d{display:grid;place-items:center;width:36px;height:36px;float:right;padding:0;border-radius:11px}
+.application .empty-icon.lp-icon-3d{display:flex;justify-content:center;align-items:center;margin:auto auto 10px;width:60px;height:60px;background:#fff9;border:1px solid white;border-radius:18px;box-shadow:0 9px 21px #4f455e26}
+.application .empty-icon.lp-icon-3d svg{color:#7562a4}
+@media(max-width:1100px){
+ .lp-hero{grid-template-columns:minmax(0,.83fr) minmax(0,1.17fr);gap:8px}
+ .lp-hero h1{font-size:clamp(49px,5.4vw,69px);letter-spacing:-3.7px}
+ .lp-glass-filter{left:-16px;width:259px;padding:21px 19px}
+ .lp-dashboard{width:87%;right:-7px;top:107px}
+ .application .sidebar{width:233px;margin:11px 5px 11px 11px;height:calc(100vh - 22px);top:11px;padding:20px 11px}
+ .application .app-content{padding:33px 24px 50px}
+}
+@media(max-width:920px){
+ .lp-hero{grid-template-columns:1fr;gap:18px;min-height:auto;padding:65px 0 90px}
+ .lp-hero-copy{padding:5px 0 12px;max-width:720px}
+ .lp-hero h1{font-size:clamp(54px,8vw,77px);max-width:730px}
+ .lp-hero-copy>p{max-width:600px}
+ .lp-hero-stage{max-width:780px;width:100%;height:720px;min-height:0;margin:0 auto;perspective:1400px;padding:40px 0}
+ .lp-glass-filter{left:3%;top:92px;width:282px}
+ .lp-dashboard{right:2%;top:98px;width:80%;transform:translate3d(20px,42px,-30px) rotateY(-8deg) scale(.99)}
+ .lp-stage-note-top{right:4%;top:36px}
+ .lp-stage-note-bottom{left:31%;bottom:40px}
+ .lp-pricing-grid{gap:10px}
+ .lp-price-card{padding:25px}
+ .application .billing-plans{grid-template-columns:1fr;gap:16px}
+}
+@media(max-width:790px){
+ .application .sidebar{display:none}
+ .application .app-content{padding:28px 17px 50px}
+ .application .mobile-app-header{display:flex;background:rgba(255,246,236,.71);color:#2e2c3b;border-bottom:1px solid #fff;backdrop-filter:blur(25px);box-shadow:0 5px 15px #5145591b}
+ .application .mobile-app-header .logo,.application .mobile-app-header .logo-ai{color:#302c42}
+ .application .mobile-app-header .logo-icon{background:#f3ebff;color:#7564a2;border:1px solid white}
+ .application .mobile-app-menu{background:rgba(242,233,244,.85);backdrop-filter:blur(29px);border-bottom:1px solid #fff;box-shadow:0 8px 20px #55496722}
+ .application .mobile-app-menu a,.application .mobile-app-menu button{background:#fff9;border:1px solid #fff;color:#665e78;border-radius:12px;display:flex;align-items:center;gap:7px;box-shadow:0 4px 12px #67587824}
+ .application .mobile-app-menu a.active{background:#292632;color:white;border-color:#292632}
+ .application .mobile-app-menu .navicon{display:grid;place-items:center}
+ .application .mobile-app-menu .glass-outline-svg{width:16px;height:16px}
+}
+@media(max-width:650px){
+ .website .site-header .logo{font-size:17px}
+ .website .site-nav{height:71px}
+ .website .site-actions{gap:8px}
+ .website .site-actions .button-accent{font-size:11px;padding:10px 13px;min-height:41px}
+ .lp-hero{padding-top:50px;padding-bottom:65px;gap:10px}
+ .lp-hero h1{font-size:clamp(46px,10vw,62px);letter-spacing:-3px;margin:25px 0 21px}
+ .lp-hero h1 span{white-space:normal}
+ .lp-hero-copy>p{font-size:15px;line-height:1.8}
+ .lp-hero-buttons{display:flex;flex-direction:column;align-items:stretch;gap:9px;margin-top:27px}
+ .lp-hero-buttons .lp-btn{width:100%;justify-content:space-between;min-height:52px}
+ .lp-social-proof{margin-top:24px;gap:8px;font-size:8px}
+ .lp-hero-stage{height:550px;min-height:0;width:100%;max-width:510px;padding:10px 0 25px;overflow:visible;margin-top:13px}
+ .lp-stage-glow{inset:8% -10%;filter:blur(35px)}
+ .lp-dashboard{width:97%;right:-16px;top:76px;opacity:.66;transform:translate3d(15px,34px,-40px) rotateY(-8deg) scale(.89);transform-origin:center}
+ .lp-dashboard:hover{transform:translate3d(15px,34px,-35px) rotateY(-5deg) scale(.89)}
+ .lp-glass-filter{animation:none;transform:none;top:39px;left:0;width:min(242px,70%);min-height:425px;padding:17px 14px;border-radius:25px;box-shadow:0 20px 53px #13111d76,inset 0 2px #fffd}
+ .lp-glass-filter-header{font-size:7px;gap:8px;margin-bottom:12px}
+ .lp-glass-filter-mark{height:27px;width:27px;border-radius:9px}
+ .lp-glass-filter-title{font-size:21px}.lp-glass-filter-sub{font-size:10px}
+ .lp-glass-filter-rule{margin:13px 0 11px}
+ .lp-glass-filter-caption{font-size:8px;margin-bottom:7px}
+ .lp-glass-filter-second{margin-top:13px}
+ .lp-glass-select{height:39px;padding:8px;gap:7px}
+ .lp-glass-select b{font-size:10px}
+ .lp-glass-filter-chips{gap:4px}
+ .lp-glass-filter-chips>span{padding:6px 7px;font-size:9px}
+ .lp-glass-filter-row{height:39px;gap:7px;padding:5px 1px}
+ .lp-glass-filter-row .lp-glass-icon-tile{height:27px;width:27px;border-radius:9px}
+ .lp-glass-filter-row b{font-size:10px}
+ .lp-glass-filter-cta{padding:13px 12px;font-size:10px;margin-top:14px}
+ .lp-stage-note-top{right:0;top:0;transform:scale(.79);transform-origin:top right;animation:none}
+ .lp-stage-note-bottom{left:32%;bottom:25px;transform:scale(.74);transform-origin:left bottom;animation:none}
+ .lp-preview-caption{color:#f5e5e4;bottom:2px;right:0;font-size:7px}
+ .lp-transition-inner{padding:24px 0}
+ .lp-transition-inner>div{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+ .lp-section{padding-block:82px}
+ .lp-section-head h2,.lp-flow h2,.lp-faq h2{font-size:clamp(37px,9vw,48px)}
+ .lp-pricing{padding-block:90px}
+ .lp-pricing-grid{grid-template-columns:1fr;max-width:470px;margin-inline:auto;gap:19px}
+ .lp-price-card,.lp-price-card.lp-price-starter{transform:none;min-height:0;padding:26px}
+ .lp-price-card:hover,.lp-price-card.lp-price-starter:hover{transform:translateY(-5px)}
+ .lp-flow-steps>div{border-radius:18px}
+ .lp-faq-list details{padding-inline:16px}
+ .lp-final-wrap{padding-top:65px}
+ .lp-final{border-radius:24px;padding:45px 23px}
+ .website .site-footer{padding-top:55px}
+ .application .app-content{padding:21px 14px 45px}
+ .application .app-page-head h1{font-size:28px}
+ .application .stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .application .stat-panel{padding:15px;min-height:131px}
+ .application .stat-panel strong{font-size:22px}
+ .application .panel{border-radius:19px;padding:17px}
+ .application .billing-plan{min-height:310px;padding:25px 20px}
+ .application .billing-price{font-size:37px}
+ .auth-view .auth-card{border-radius:23px;padding:24px 20px}
+}
+@media(max-width:385px){
+ .lp-glass-filter{width:220px}
+ .lp-stage-note-top{transform:scale(.62)}
+ .lp-stage-note-bottom{left:35%;transform:scale(.63)}
+ .lp-hero h1{font-size:42px}
+ .lp-hero-stage{height:520px}
+ .lp-dashboard{opacity:.57}
+}
+@media(prefers-reduced-motion:reduce){
+ .website:before,.lp-glass-filter,.lp-stage-note,.lp-hero h1,.lp-hero-copy>p,.application .app-page-head h1{animation:none!important}
+ .lp-dashboard,.lp-price-card,.lp-feature,.lp-flow-steps>div,.application .stat-panel,.glass-outline-svg{transition:none!important}
+}
