@@ -15,7 +15,7 @@ function billingPage(){
   const cards=Object.entries(billing.plans).map(([id,p])=>{
     const available=p.checkoutReady&&isBuyer&&!active;
     const label=!isBuyer?'Workspace admin required':active?'Manage existing subscription':!p.checkoutReady?'Not available yet':`Subscribe for $${p.amountUsd}/month`;
-    return `<article class="panel billing-plan"><div class="price-name">${h(p.label)}</div><div class="billing-price">$${p.amountUsd}<small> / month, USD</small></div><p class="subtle-note">${id==='starter'?'CRM, leads, quotes & follow-ups':id==='growth'?'For expanding service teams': 'For larger service operations'}</p><button type="button" class="button ${id==='growth'?'button-accent':'button-light'}" data-action="checkout-plan" data-plan="${id}" ${available?'':'disabled'}>${h(label)}</button></article>`;
+    return `<article class="panel billing-plan"><div class="price-name">${h(p.label)}</div><div class="billing-price">$${p.amountUsd}<small> / month, USD</small></div><p class="subtle-note">${id==='starter'?'CRM, leads, quotes & follow-ups':id==='growth'?'For expanding service teams': 'For larger service operations'}</p>${available?'<label class="field" style="margin:14px 0 12px">Discount code (optional)<input class="billing-discount-code" name="discountCode" maxlength="32" autocomplete="off" placeholder="Enter code before checkout"></label>':''}<button type="button" class="button ${id==='growth'?'button-accent':'button-light'}" data-action="checkout-plan" data-plan="${id}" ${available?'':'disabled'}>${h(label)}</button></article>`;
   }).join('');
   return `${notice}<div class="settings-grid"><section class="panel"><div class="panel-title"><div><h2>Current subscription</h2><p>Workspace billing status, verified by the server</p></div>${badge}</div><div class="metric-row"><span>Plan</span><strong>${h(sub.plan==='free'?'Early access':sub.plan)}</strong></div><div class="metric-row"><span>Status</span><strong>${h(statusText)}</strong></div>${sub.nextBilledAt?`<div class="metric-row"><span>Next billing date</span><strong>${h(sub.nextBilledAt.slice(0,10))}</strong></div>`:''}${sub.scheduledChange?.effective_at?`<p class="subtle-note">Scheduled change effective ${h(sub.scheduledChange.effective_at.slice(0,10))}</p>`:''}<p class="subtle-note">Only Paddle's verified server-to-server events can activate a paid subscription.</p>${isBuyer&&sub.customerPortalAvailable&&billing.enabled?'<button type="button" class="button button-dark" data-action="billing-portal">Manage subscription & invoices ↗</button>':''}</section><section class="panel"><div class="panel-title"><div><h2>How payments work</h2><p>Secure, recurring billing</p></div></div><p class="subtle-note">Choose a plan, review the price in Paddle Checkout, and confirm payment. Paddle handles card details, receipts, and tax calculation. Your status updates only after a verified Paddle webhook.</p><p class="subtle-note">During early access, workspace access remains available without a paid subscription. Future feature limits and paid-only access will be published before enforcement.</p></section></div><div class="billing-plans">${cards}</div><p class="subtle-note">No payment is taken without your confirmation in Paddle's checkout. Additional features may be introduced as LeadPilot evolves.</p>`;
 }
@@ -46,11 +46,14 @@ async function initializePaddle(){
   window.__leadpilotPaddleInitialized=true;
 }
 async function beginCheckout(plan,button){
+  const codeField=button.closest('.billing-plan')?.querySelector('.billing-discount-code');
+  const discountCode=String(codeField?.value||'').trim();
+  if(discountCode && !/^[A-Za-z0-9]{1,32}$/.test(discountCode)) { toast('Discount codes must contain only letters and numbers (maximum 32).','error'); return; }
   button.disabled=true;const old=button.textContent;button.textContent='Opening secure checkout…';
   try{
     await initializePaddle();
     const checkout=await api('/api/billing','POST',{action:'checkout',plan});
-    window.Paddle.Checkout.open({transactionId:checkout.transactionId,customer:{email:state.user.email},settings:{displayMode:'overlay',theme:'light'}});
+    window.Paddle.Checkout.open({transactionId:checkout.transactionId,...(discountCode?{discountCode}:{}),customer:{email:state.user.email},settings:{displayMode:'overlay',theme:'light',showAddDiscounts:true}});
   }catch(e){toast(e.message,'error');}
   finally{button.disabled=false;button.textContent=old;}
 }
