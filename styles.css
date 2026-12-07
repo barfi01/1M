@@ -330,3 +330,37 @@
  .website *, .website *::before,.website *::after{scroll-behavior:auto;transition:none!important;animation:none!important}
  .lp-dashboard,.lp-price-card{transform:none!important}
 }
+
+/* LEADPILOT APP REFINEMENT — visual consistency only, no behavior changes */
+.application{background:#f5f7fb;color:#1c2f45}
+.application .sidebar{background:#162b49;border-right:1px solid #294260;box-shadow:5px 0 32px #0e234015}
+.application .sidebar .logo-icon{background:#d8fa99;color:#173a37;border-radius:11px}
+.application .sidebar .logo-ai{color:#bfecad}
+.application .workspace-card{background:#213d5a;border:1px solid #375474;border-radius:13px}
+.application .workspace-avatar{background:#d9f99a;color:#17383d}
+.application .nav-link{border-radius:10px;font-weight:700;transition:background .2s,color .2s}
+.application .nav-link:hover{background:#294867;color:#fff}
+.application .nav-link.active{background:#315d8b;color:#e9f5ff;box-shadow:inset 3px 0 #c4f29f}
+.application .app-breadcrumb{color:#607ea0}
+.application .app-page-head h1{font-weight:800;color:#1a304a;letter-spacing:-1.4px}
+.application .app-page-head p{font-size:13px;color:#7b8e9f}
+.application .stat-panel,.application .panel{border-color:#e3eaf3;background:#fff;box-shadow:0 10px 30px #1c365009;border-radius:17px}
+.application .stat-panel strong{color:#1b314b}
+.application .stat-icon{background:#eaf0ff;color:#2f65d2}
+.application .panel-title h2{color:#263b51;font-weight:800}
+.application .panel-link{color:#235ada}
+.application .person-avatar{color:#2b61d8;background:#edf3ff}
+.application .data-table th{color:#8c9fb0;border-color:#e4ebf3}
+.application .data-table tbody tr:hover{background:#fafcff}
+.application .metric-bar span{background:linear-gradient(90deg,#255bdf,#68a1ed)}
+.application .button-accent{background:#265ad9;color:white;border:0;box-shadow:0 6px 16px #2455d91a}
+.application .button-accent:hover{background:#194bc6}
+.application .button-dark{background:#172d49}
+.application .button-light{border-color:#dce4ee}
+.application .tag-won,.application .tag-accepted,.application .tag-done{background:#e9f6ed;color:#267650}
+.application .notice{background:#edf7f1;color:#307759}
+.application .billing-plan{border:1px solid #e2e9f2}
+.application .billing-price{color:#19314c}
+.application .billing-plan .button-accent{background:#2359d5}
+.application .app-content{max-width:1500px}
+@media(max-width:790px){.application .mobile-app-header{background:#162b49}.application .mobile-app-menu{background:#214369}}
