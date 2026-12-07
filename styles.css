@@ -1322,3 +1322,72 @@ body:has(.nova:not(.hidden)){background:#111b34!important;color:#f5f6ff!importan
  outline-offset:1px!important;
 }
 .application .toolbar #stage-filter option{background:#b6c8e5!important}
+
+
+/* ORBIQRA SOLID COLOR SYSTEM 2026 — no white UI panels, no mixed gradients */
+:root{--oq-solid-base:#111b34;--oq-solid-section:#182742;--oq-solid-panel:#243453;--oq-solid-panel-alt:#2b3b5d;--oq-solid-blue:#304d91;--oq-solid-purple:#44356f;--oq-solid-yellow:#ffd66b;--oq-solid-red:#b94e63;--oq-solid-control:#b5c5e4;--oq-solid-edge:#50678e}
+/* Remove mixed background colors and gradients; preserve the SVG brand-mark. */
+.website.nova,.website.nova *, .website.nova *::before,.website.nova *::after,
+.auth-view,.auth-view *, .auth-view *::before,.auth-view *::after,
+.application,.application *, .application *::before,.application *::after{
+ background-image:none!important;
+}
+/* Solid-color structure, never white */
+.website.nova{background:var(--oq-solid-base)!important}
+.website.nova::before,.website.nova::after,
+.website.nova .nova-ambient,.website.nova .nova-device-beam,.website.nova .nova-glow,.website.nova .nova-hero::before,.website.nova .nova-hero::after{background:transparent!important}
+.website.nova .nova-header,.website.nova .nova-navigation,.website.nova .nova-footer{background:var(--oq-solid-section)!important}
+.website.nova .nova-hero,.website.nova .nova-hero-split,.website.nova .nova-features,.website.nova .nova-how,.website.nova .nova-how-it-works{background:var(--oq-solid-base)!important}
+.website.nova .nova-stage,.website.nova .nova-screen,.website.nova .nova-screen-main,.website.nova .nova-screen-sidebar,.website.nova .nova-device,.website.nova .nova-glass-panel{background:var(--oq-solid-panel)!important}
+.website.nova .nova-feature-primary,.website.nova .nova-feature-primary .nova-feature-art{background:var(--oq-solid-blue)!important}
+.website.nova .nova-feature-secondary,.website.nova .nova-feature-secondary .nova-feature-art{background:var(--oq-solid-purple)!important}
+.website.nova .nova-feature-visual-card,.website.nova .nova-track-art,.website.nova .nova-mini-grid article,.website.nova .nova-screen-card,.website.nova .nova-float,.website.nova .nova-workflow-card,.website.nova .nova-steps article{background:var(--oq-solid-panel-alt)!important}
+.website.nova .nova-workflow,.website.nova .nova-faq,.website.nova .nova-pricing,.website.nova .nova-cta{background:var(--oq-solid-section)!important}
+.website.nova .nova-plan,.website.nova .nova-price-card,.website.nova .nova-faq-items details,.website.nova .nova-faq details{background:var(--oq-solid-panel)!important}
+.website.nova .nova-plan-featured,.website.nova .nova-pricing .nova-plan-featured{background:var(--oq-solid-purple)!important}
+.website.nova .nova-primary,.website.nova .nova-nav-cta,.website.nova .nova-plan-button:not([disabled]){background:var(--oq-solid-yellow)!important}
+.website.nova .nova-feature-primary .nova-feature-visual-card,.website.nova .nova-track span{background:var(--oq-solid-blue)!important}
+.website.nova .nova-feature-secondary .nova-feature-visual-card{background:var(--oq-solid-purple)!important}
+.website.nova .nova-hero h1 em{-webkit-text-fill-color:#f8f9ff!important;color:#f8f9ff!important;background:transparent!important}
+.website.nova input,.website.nova select,.website.nova textarea{background:var(--oq-solid-control)!important;background-image:none!important}
+.website.nova .nova-metric,.website.nova .nova-metric-card,.website.nova .nova-stat,.website.nova .nova-screen-metrics>div{background:var(--oq-solid-panel-alt)!important}
+/* Dashboard: solid navy, solid panels, distinct solid active blue */
+.application,.application .app-column,.application .app-content{background:var(--oq-solid-section)!important}
+.application #orbiqra-collapsible-sidebar,.application #orbiqra-collapsible-sidebar.orbiqra-expanded,
+.application #orbiqra-collapsible-sidebar .nova-app-sidebar-main{background:var(--oq-solid-base)!important}
+.application .orbiqra-desktop-topbar{background:var(--oq-solid-panel)!important}
+.application #orbiqra-collapsible-sidebar .orbiqra-rail-toggle{background:var(--oq-solid-panel-alt)!important}
+.application #orbiqra-collapsible-sidebar .orbiqra-collapsed-rail>a:hover,
+.application #orbiqra-collapsible-sidebar .orbiqra-sidebar-close{background:var(--oq-solid-blue)!important}
+.application #orbiqra-collapsible-sidebar .orbiqra-rail-separator{background:var(--oq-solid-edge)!important}
+.application #orbiqra-collapsible-sidebar .workspace-card,
+.application #orbiqra-collapsible-sidebar .nova-app-sidebar-main .workspace-card{background:var(--oq-solid-panel)!important}
+.application #orbiqra-collapsible-sidebar .workspace-avatar,
+.application #orbiqra-collapsible-sidebar .nova-app-sidebar-main .workspace-avatar{background:var(--oq-solid-purple)!important}
+.application #orbiqra-collapsible-sidebar .nova-app-sidebar-main .nav-link.active{background:var(--oq-solid-blue)!important}
+.application #orbiqra-collapsible-sidebar .nova-app-sidebar-main .nav-link:hover:not(.active){background:var(--oq-solid-panel-alt)!important}
+.application .stat-panel,.application .panel,.application .stage,.application .pipeline-card,
+.application .billing-plan,.application .modal,.application .modal-content,
+.application .settings-card,.application .data-table,.application .overview-card,
+.application .ai-panel,.application .ai-compose{background:var(--oq-solid-panel)!important}
+.application .stat-panel:nth-child(2),.application .stat-panel:nth-child(3),.application .stat-panel:nth-child(4){background:var(--oq-solid-panel)!important}
+.application .stat-icon,.application .empty-icon,.application .person-avatar{background:var(--oq-solid-blue)!important}
+.application .data-table thead,.application .data-table th{background:var(--oq-solid-panel-alt)!important}
+.application .ai-banner,.application .ai-metric,.application .ai-metric:nth-child(2),.application .ai-metric:nth-child(3){background:var(--oq-solid-purple)!important}
+.application .ai-score,.application .ai-result{background:var(--oq-solid-panel-alt)!important}
+.application .metric-bar span{background:var(--oq-solid-blue)!important}
+.application .button-accent,.application .billing-tier-growth .button-accent{background:var(--oq-solid-yellow)!important}
+.application .tag-lost,.application .tag-declined,.application .tag-overdue{background:var(--oq-solid-red)!important}
+.application .toolbar #search-input,.application .toolbar #stage-filter,.application .toolbar #stage-filter option,
+.application .toolbar input,.application .toolbar select,
+.application .field input,.application .field select,.application .field textarea,
+.application input:not([type=checkbox]):not([type=radio]),.application select,.application textarea{background:var(--oq-solid-control)!important;background-image:none!important}
+.application .button-light,.application .action-btn:not(.danger){background:var(--oq-solid-control)!important}
+.application .mobile-app-header,.application .mobile-app-menu{background:var(--oq-solid-panel)!important}
+/* Authentication remains dark; form fields are muted-blue rather than white */
+.auth-view,.auth-view .auth-wrap,.auth-view .auth-top{background:var(--oq-solid-base)!important}
+.auth-view .auth-card,.auth-view .auth-art{background:var(--oq-solid-panel)!important}
+.auth-view .auth-art::before,.auth-view .auth-art::after{background:transparent!important}
+.auth-view .auth-card input,.auth-view .auth-card select,.auth-view .auth-card textarea,
+.auth-view .field input,.auth-view .field select{background:var(--oq-solid-control)!important;background-image:none!important}
+.auth-view .button-accent,.auth-view button[type=submit]{background:var(--oq-solid-yellow)!important}
