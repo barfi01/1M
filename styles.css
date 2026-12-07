@@ -1082,3 +1082,74 @@ body:has(.nova:not(.hidden)){background:#111b34!important;color:#f5f6ff!importan
  .website.nova .nova-hero-split h1{font-size:clamp(43px,12vw,53px)!important}
  .website.nova .nova-hero-split .nova-stage{margin-top:48px!important}
 }
+
+/* ORBIQRA TYPOGRAPHY PASS — increase secondary text readability without clipping */
+.website.nova .nova-nav a,.website.nova .nova-signin{font-size:15px!important}
+.website.nova .nova-nav-cta,.website.nova .nova-primary,.website.nova .nova-secondary{font-size:14px!important}
+.website.nova .nova-overline,.website.nova .nova-kicker{font-size:12px!important;letter-spacing:.12em!important}
+.website.nova .nova-hero-intro>p{font-size:18px!important;line-height:1.8!important}
+.website.nova .nova-proof-inner>span{font-size:12px!important}
+.website.nova .nova-proof-inner>div>span{font-size:12px!important}
+.website.nova .nova-proof-inner>div b{font-size:14px!important}
+.website.nova .nova-section-heading p,.website.nova .nova-workflow-heading>p,.website.nova .nova-faq-heading p{font-size:16px!important}
+.website.nova .nova-feature-label{font-size:12px!important}
+.website.nova .nova-feature-copy p,.website.nova .nova-mini-grid p{font-size:14px!important;line-height:1.8!important}
+.website.nova .nova-mini-grid small{font-size:11px!important}
+.website.nova .nova-steps>div>span{font-size:14px!important}
+.website.nova .nova-steps p{font-size:14px!important}
+.website.nova .nova-plan-meta{font-size:12px!important;letter-spacing:.08em!important}
+.website.nova .nova-plan p,.website.nova .nova-plan li{font-size:14px!important;line-height:1.7!important}
+.website.nova .nova-plan-price small,.website.nova .nova-pricing-note{font-size:12px!important}
+.website.nova .nova-plan-button{font-size:14px!important}
+.website.nova .nova-faq-items summary{font-size:16px!important;line-height:1.5!important}
+.website.nova .nova-faq-items details>p{font-size:14px!important}
+.website.nova .nova-footer-main p,.website.nova .nova-footer-main nav a{font-size:13px!important}
+.website.nova .nova-footer-bottom{font-size:12px!important}
+.website.nova .nova-preview-disclaimer{font-size:11px!important;letter-spacing:.1em!important}
+.website.nova .nova-screen-bar{font-size:12px!important}
+.website.nova .nova-screen-head>span,.website.nova .nova-screen-head p{font-size:11px!important}
+.website.nova .nova-screen-metrics small{font-size:11px!important}
+.website.nova .nova-screen-metrics span{font-size:10px!important}
+.website.nova .nova-screen-section-head{font-size:13px!important}
+.website.nova .nova-screen-columns>div>small{font-size:10px!important}
+.website.nova .nova-screen-columns article label{font-size:9px!important}
+.website.nova .nova-screen-columns article strong{font-size:12px!important}
+.website.nova .nova-screen-columns article span{font-size:10px!important}
+.website.nova .nova-float strong{font-size:13px!important}
+.website.nova .nova-float small{font-size:11px!important}
+.application .nova-nav-group-title,.application .nova-app-sidebar-main .workspace-label{font-size:11px!important}
+.application .nova-app-sidebar-main .nav-link{font-size:14px!important}
+.application .nova-app-topbar,.application .app-page-head p{font-size:14px!important}
+.application .app-breadcrumb{font-size:12px!important}
+.application .data-table th,.application .data-table td{font-size:13px!important}
+.application .panel p,.application .billing-plan p{line-height:1.65!important}
+.auth-view .auth-intro p,.auth-view .auth-card .description{font-size:15px!important;line-height:1.75!important}
+@media(min-width:921px){
+ .website.nova .nova-hero-split .nova-hero-intro>p{font-size:17px!important}
+ .website.nova .nova-hero-split .nova-screen-metrics>div{padding:9px!important}
+ .website.nova .nova-hero-split .nova-screen-columns article strong{font-size:11px!important}
+}
+@media(max-width:920px){
+ .website.nova .nova-hero-intro>p{font-size:16px!important}
+ .website.nova .nova-screen-bar{font-size:10px!important}
+ .website.nova .nova-screen-metrics small{font-size:9px!important}
+ .website.nova .nova-screen-metrics span{font-size:8px!important}
+ .website.nova .nova-screen-columns article strong{font-size:10px!important}
+ .website.nova .nova-screen-columns article label{font-size:8px!important}
+ .website.nova .nova-screen-columns article span{font-size:8px!important}
+ .website.nova .nova-float strong{font-size:11px!important}
+ .website.nova .nova-float small{font-size:9px!important}
+}
+@media(max-width:460px){
+ .website.nova .nova-hero-intro>p{font-size:15px!important}
+ .website.nova .nova-overline{font-size:10px!important}
+ .website.nova .nova-screen-head h2{font-size:15px!important}
+ .website.nova .nova-screen-bar{font-size:8px!important}
+ .website.nova .nova-screen-metrics small{font-size:7px!important}
+ .website.nova .nova-screen-metrics span{font-size:7px!important}
+ .website.nova .nova-screen-columns article strong{font-size:8px!important}
+ .website.nova .nova-screen-columns article label,.website.nova .nova-screen-columns article span{font-size:7px!important}
+ .website.nova .nova-float strong{font-size:10px!important}
+ .website.nova .nova-float small{font-size:8px!important}
+ .website.nova .nova-preview-disclaimer{font-size:9px!important}
+}
