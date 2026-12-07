@@ -8,35 +8,36 @@
 @media(max-width:880px){.bar-inner{gap:16px}.topbar nav{gap:13px}.header-action{display:none}.content-layout{grid-template-columns:1fr;gap:15px}.sidebar{position:static;flex-direction:row;align-items:center;flex-wrap:wrap}.sidebar strong{width:100%}}
 @media(max-width:580px){.bar-inner{flex-wrap:wrap;justify-content:center;padding:14px 0}.topbar nav{width:100%;justify-content:center;gap:12px 20px}.intro{padding:42px 0 57px}.paper{padding:20px}.contact-hero{flex-direction:column}.contact-email{font-size:19px}.foot-inner{flex-direction:column;align-items:flex-start}.footer nav{justify-content:flex-start}}
 
-/* ATELIER LEGAL — readable policy pages aligned with the product */
-:root{--dark:#32343d;--dark2:#41424b;--mint:#e5d9f2;--text:#343944;--muted:#727a85;--line:#e5e3e8;--bg:#f6f5f4}
-body{background:#f6f5f4;color:#3d414b}
-a{color:#675b87}a:hover{color:#4b4267}
-.topbar{background:#32343d;color:white;border-color:#454751}
-.brand{color:white}.brand span:last-child{color:#dacced}.mark{background:#ece7f3;color:#4b4859;border-radius:10px}
-.topbar nav a{color:#e0dee6}.topbar nav a:hover{color:#fff}
-.header-action,.email-button{background:#eee8f5;color:#302f3b;border-radius:10px;box-shadow:none}
-.header-action:hover,.email-button:hover{background:white;color:#242633}
-.intro{background:radial-gradient(ellipse at 15% 10%,rgba(236,201,163,.17),transparent 58%),radial-gradient(ellipse at 85% 85%,rgba(176,163,208,.19),transparent 60%),#32353e;padding:65px 0 79px}
-.intro .eyebrow{color:#d7cbe7}
+/* LeadPilot AI clean brand system: red, blue and yellow, all public legal pages */
+:root{--dark:#172943;--dark2:#1f3655;--mint:#ffca45;--text:#233249;--muted:#6e7d8f;--line:#e3e8f1;--bg:#f6f8fd}
+body{background:#f6f8fd;color:#233249}
+a{color:#2458ec}a:hover{color:#1647d2}a:focus-visible{outline-color:#2458ec}
+.topbar{background:#fff;color:#23324a;border-bottom:1px solid #e7ebf3;box-shadow:0 3px 15px rgba(30,52,91,.025)}
+.brand{color:#172a45}.brand span:last-child{color:#2458ec}.mark{color:white;background:#2458ec;border-radius:10px}
+.topbar nav a{color:#4d5f7b}.topbar nav a:hover{color:#2458ec}
+.header-action,.email-button{background:#2458ec;color:white;border-radius:9px;box-shadow:0 6px 16px rgba(36,88,236,.13)}
+.header-action:hover,.email-button:hover{background:#1647d2;color:white}
+.intro{background:radial-gradient(ellipse 32% 39% at 88% 9%,rgba(255,202,69,.19),transparent 70%),linear-gradient(125deg,#18345b,#1c3760);padding:68px 0 84px}
+.intro .eyebrow{color:#ffca45}
 .intro h1{color:#fff;letter-spacing:-2px}
-.intro p{color:#d6d7e0}
-.updated{color:#c1becd}
-.content-layout{margin-top:-27px}
-.sidebar,.paper{background:white;border:1px solid #e7e5e9;border-radius:17px;box-shadow:0 8px 25px rgba(32,31,47,.045)}
-.sidebar{padding:23px}
-.sidebar strong{color:#7d8390}
-.sidebar a{color:#535a68}
-.sidebar a:hover{color:#6d5e92}
-.paper h2{color:#333641}
-.paper p,.paper li{color:#505b67}
-.paper strong{color:#343740}
-.paper section{border-color:#eceaee}
-.info-section{background:#f8f6fa;border:1px solid #e8e3ed!important;border-radius:13px}
-.info-section h2{color:#5f5478}
-.contact-icon{background:#eee9f3;color:#675a89}
-.contact-email{color:#675a89}
-.footer{background:#292c34;color:#bec0c9}
-.footer nav a{color:#d4d2db}.footer nav a:hover{color:#fff}
-@media(max-width:880px){.content-layout{grid-template-columns:1fr}.sidebar{position:static}}
+.intro p{color:#d6e2f4}
+.updated{color:#b5c7dd}
+.content-layout{grid-template-columns:235px minmax(0,1fr);gap:24px;margin-top:-25px}
+.sidebar,.paper{background:white;border:1px solid #e5eaf2;border-radius:16px;box-shadow:0 12px 31px rgba(29,51,95,.045)}
+.sidebar{padding:24px;top:21px}
+.sidebar strong{color:#74829a}
+.sidebar a{color:#475a77}
+.sidebar a:hover{color:#2458ec}
+.paper h2{color:#1e304d}
+.paper p,.paper li{color:#506078}
+.paper strong{color:#25344d}
+.paper section{border-color:#e9edf4}
+.info-section{background:#f0f4ff;border:1px solid #dfe8ff!important;border-radius:12px}
+.info-section h2{color:#2458ec}
+.contact-icon{background:#e9f0ff;color:#2458ec;border-radius:13px}
+.contact-email{color:#2458ec}
+.footer{background:#172943;color:#afc0d9}
+.footer nav a{color:#ccd8e9}.footer nav a:hover{color:white}
+@media(max-width:880px){.content-layout{grid-template-columns:1fr;gap:15px}.sidebar{position:static;flex-direction:row;flex-wrap:wrap}}
+@media(max-width:580px){.intro{padding:48px 0 62px}.paper{padding:21px}.content-layout{margin-top:-20px}.topbar nav a{font-size:12px}}
 @media(prefers-reduced-motion:reduce){a,.header-action,.email-button{transition:none!important}}
