@@ -1,0 +1,39 @@
+name: Materialize LeadPilot AI source
+on:
+  push:
+    branches: [main]
+    paths: ['source-bundle.br.b64']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  materialize:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: true
+      - name: Expand source bundle
+        run: |
+          node <<'NODE'
+          const fs = require('fs'), zlib = require('zlib'), path = require('path');
+          const encoded = fs.readFileSync('source-bundle.br.b64', 'utf8').trim();
+          const files = JSON.parse(zlib.brotliDecompressSync(Buffer.from(encoded,'base64')).toString('utf8'));
+          const permitted = /^[a-zA-Z0-9_./-]+$/;
+          for (const [name, data] of Object.entries(files)) {
+            if (!permitted.test(name) || name.startsWith('/') || name.split('/').includes('..') || name.startsWith('.github/')) throw new Error('Invalid source path');
+            fs.mkdirSync(path.dirname(name),{recursive:true});
+            fs.writeFileSync(name,data,'utf8');
+            console.log('Wrote',name);
+          }
+          NODE
+      - name: Commit generated source
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if ! git diff --cached --quiet; then
+            git commit -m "Build LeadPilot full-stack pilot from verified source bundle"
+            git push origin HEAD:main
+          fi
