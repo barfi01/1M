@@ -79,7 +79,7 @@ async function route() {
   renderNav();
   $('app-title').textContent = LABELS[state.page][0];
   $('app-subtitle').textContent = LABELS[state.page][1];
-  $('app-crumb').textContent = `CONTROL CENTER / ${state.page.toUpperCase()}`;
+  $('app-crumb').textContent = state.page.toUpperCase();
   $('workspace-name').textContent = state.user.orgName;
   $('workspace-avatar').textContent = (state.user.orgName || 'L').slice(0,1).toUpperCase();
   $('workspace-role').textContent = `${state.user.role} account`;
@@ -114,7 +114,7 @@ function renderAuth(mode, invite = '') {
 }
 function renderNav() {
   const grouped = [
-    ['MAIN MENU', NAV.slice(0,3)],
+    ['', NAV.slice(0,3)],
     ['SALES & ACTIVITY', NAV.slice(3,6)],
     ['ORGANIZATION', NAV.slice(6)]
   ];
