@@ -778,3 +778,24 @@
  .website:before,.lp-glass-filter,.lp-stage-note,.lp-hero h1,.lp-hero-copy>p,.application .app-page-head h1{animation:none!important}
  .lp-dashboard,.lp-price-card,.lp-feature,.lp-flow-steps>div,.application .stat-panel,.glass-outline-svg{transition:none!important}
 }
+
+
+/* GLASS MOTION FINISH: gentle floating type, real pointer parallax, reduced motion */
+@keyframes gl-head-hover{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(0,-5px,0)}}
+.lp-section-head h2,.lp-faq-heading h2,.lp-flow-copy h2{animation:gl-head-hover 9s ease-in-out infinite}
+.lp-hero-copy{animation:gl-head-hover 10s 1.2s ease-in-out infinite}
+.lp-hero-stage:hover .lp-dashboard{transform:translate3d(calc(31px + var(--gl-shift-x,0px)),calc(34px + var(--gl-shift-y,0px)),-16px) rotateY(-6deg) scale(.99)}
+.lp-price-card .lp-price-btn{transition:transform .3s,background .3s,box-shadow .3s}
+.lp-price-card:hover .lp-price-btn{box-shadow:0 15px 29px #31263f59}
+.lp-feature .lp-feature-footer h3{transition:transform .3s}
+.lp-feature:hover .lp-feature-footer h3{transform:translateY(-4px)}
+.application .panel-title h2,.application .panel-title h3{letter-spacing:-.4px;text-shadow:0 2px #fffb}
+.application .app-page-head h1{animation:gl-rise .65s both}
+.application .billing-plan-icon:hover{transform:perspective(180px) translateY(-5px) rotateX(10deg) rotateY(-8deg);box-shadow:0 15px 23px #40385c4a}
+.application .billing-plan-icon{transition:transform .25s,box-shadow .25s}
+@media(max-width:920px){.lp-hero-stage:hover .lp-dashboard{transform:translate3d(15px,42px,-20px) rotateY(-6deg) scale(.99)}}
+@media(max-width:650px){.lp-hero-stage:hover .lp-dashboard{transform:translate3d(15px,34px,-40px) rotateY(-8deg) scale(.89)}.lp-hero-copy{animation:none}}
+@media(prefers-reduced-motion:reduce){
+ .lp-hero-copy,.lp-section-head h2,.lp-faq-heading h2,.lp-flow-copy h2,.application .app-page-head h1{animation:none!important}
+ .lp-feature:hover,.lp-price-card:hover,.lp-feature:hover .lp-feature-footer h3,.application .billing-plan-icon:hover{transform:none!important}
+}
