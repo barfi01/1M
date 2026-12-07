@@ -9,7 +9,7 @@ export default guard(async (req, res) => {
   ensureMethod(req, 'GET', 'POST');
   checkOrigin(req);
   const current = await requireUser(req);
-  const basePath = orgPath(current.orgId, 'members', '');
+  const basePath = `organizations/${current.orgId}/members/`;
   if (req.method === 'GET') {
     const members = await listJson(basePath, 100);
     return respond(res, 200, { members: members.map(({email,name,role,createdAt,disabled})=>({email,name,role,createdAt,disabled})) });
