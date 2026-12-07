@@ -8,39 +8,35 @@
 @media(max-width:880px){.bar-inner{gap:16px}.topbar nav{gap:13px}.header-action{display:none}.content-layout{grid-template-columns:1fr;gap:15px}.sidebar{position:static;flex-direction:row;align-items:center;flex-wrap:wrap}.sidebar strong{width:100%}}
 @media(max-width:580px){.bar-inner{flex-wrap:wrap;justify-content:center;padding:14px 0}.topbar nav{width:100%;justify-content:center;gap:12px 20px}.intro{padding:42px 0 57px}.paper{padding:20px}.contact-hero{flex-direction:column}.contact-email{font-size:19px}.foot-inner{flex-direction:column;align-items:flex-start}.footer nav{justify-content:flex-start}}
 
-
-/* LEADPILOT LEGAL GLASS — match the product's frosted 3D visual language */
-:root{--dark:#35363d;--dark2:#454049;--mint:#e2d9f6;--text:#302d3b;--muted:#706d7c;--line:#ffffffc2;--bg:#e9e3e8}
-html{scroll-padding-top:90px}
-body{background:radial-gradient(ellipse 36% 33% at 5% 0%,#f2d6bf,transparent 76%),radial-gradient(ellipse 38% 28% at 93% 25%,#d0ccf4,transparent 78%),radial-gradient(ellipse 32% 33% at 71% 100%,#b9e2df,transparent 80%),linear-gradient(145deg,#e6e0df,#dfdce7);color:#302d38}
-a{color:#5a4a9c}a:hover{color:#3f317d}a:focus-visible{outline-color:#9785cf}
-.topbar{background:rgba(44,44,51,.78);border-bottom:1px solid #ffffff4f;backdrop-filter:blur(29px);-webkit-backdrop-filter:blur(29px);box-shadow:0 9px 25px #17142124}
-.brand{color:#fffaf6;text-shadow:0 4px 14px #13101949}.brand span:last-child{color:#e7d7fb}
-.mark{color:#f4e9f7;background:linear-gradient(145deg,#34313a,#61556d);border:1px solid #ffffff61;box-shadow:0 5px 14px #130f243c;border-radius:12px}
-.topbar nav a{color:#f1e9ed}.topbar nav a:hover{color:white}
-.header-action,.email-button{background:linear-gradient(135deg,#fcf6eb,#e3dcf6);color:#332d43;border:1px solid #fff;border-radius:30px;box-shadow:0 9px 21px #1f1b2933}
-.header-action:hover,.email-button:hover{background:white;color:#343047;transform:translateY(-2px)}
-.intro{background:radial-gradient(ellipse 36% 42% at 9% -7%,#eec2a4ba,transparent 76%),radial-gradient(ellipse 34% 40% at 85% 9%,#c1b6f3a1,transparent 76%),linear-gradient(130deg,#38373f,#41414b);padding:78px 0 91px;border-bottom:1px solid #ffffff30}
-.intro .eyebrow{color:#e4d1f7;background:#ffffff1f;border:1px solid #ffffff45;border-radius:99px;padding:8px 13px;display:inline-block}
-.intro h1{font-size:clamp(40px,5.6vw,62px);letter-spacing:-2.6px;text-shadow:0 12px 27px #10101769}
-.intro p{color:#f0e6e7}.updated{color:#e4d8e4}
-.content-layout{grid-template-columns:245px minmax(0,1fr);gap:24px;margin-top:-35px;margin-bottom:85px}
-.sidebar,.paper{background:linear-gradient(145deg,rgba(255,250,241,.85),rgba(228,223,243,.84));border:1px solid rgba(255,255,255,.91);border-radius:27px;box-shadow:0 25px 60px #2a23363b,inset 0 1px #fff;backdrop-filter:blur(33px);-webkit-backdrop-filter:blur(33px)}
-.sidebar{padding:25px;top:24px;gap:15px}
-.sidebar strong{color:#716a7b}
-.sidebar a{color:#4c4858;padding:8px 10px;border-radius:12px;transition:transform .2s,background .2s,color .2s}
-.sidebar a:hover{background:#ffffffb8;color:#60509b;transform:translateX(3px)}
-.paper{padding:clamp(26px,4.9vw,62px)}
-.paper section{border-bottom-color:#8a849c35}
-.paper h2{color:#2d2836;text-shadow:0 2px #fff8}
-.paper p,.paper li{color:#5f5b6a}
-.paper strong{color:#332c3f}
-.info-section{border:1px solid #fffd!important;background:linear-gradient(135deg,#f8f0e5c9,#e1dbf5ce);box-shadow:0 8px 19px #61537124;border-radius:19px}
-.info-section h2{color:#5c4e8e}
-.contact-hero{gap:25px}.contact-icon{background:linear-gradient(135deg,#fdf7ef,#ded9f4);color:#6856a4;border:1px solid #fff;border-radius:19px;box-shadow:0 9px 24px #5e538b32}
-.contact-email{color:#574898}
-.footer{background:rgba(41,40,48,.92);border-top:1px solid #ffffff3d;color:#ded5dd;backdrop-filter:blur(20px)}
-.footer nav a{color:#ede2ea}.footer nav a:hover{color:white}
-@media(max-width:880px){.content-layout{grid-template-columns:1fr;gap:16px}.sidebar{position:static;flex-direction:row;flex-wrap:wrap}.sidebar a{padding:7px 9px}}
-@media(max-width:580px){.intro{padding:51px 0 65px}.paper{padding:23px;border-radius:21px}.sidebar{border-radius:21px;padding:17px}.content-layout{margin-top:-26px}.topbar nav a{font-size:12px}.header-action{display:none}}
-@media(prefers-reduced-motion:reduce){.sidebar a,.header-action,.email-button{transition:none!important}}
+/* ATELIER LEGAL — readable policy pages aligned with the product */
+:root{--dark:#32343d;--dark2:#41424b;--mint:#e5d9f2;--text:#343944;--muted:#727a85;--line:#e5e3e8;--bg:#f6f5f4}
+body{background:#f6f5f4;color:#3d414b}
+a{color:#675b87}a:hover{color:#4b4267}
+.topbar{background:#32343d;color:white;border-color:#454751}
+.brand{color:white}.brand span:last-child{color:#dacced}.mark{background:#ece7f3;color:#4b4859;border-radius:10px}
+.topbar nav a{color:#e0dee6}.topbar nav a:hover{color:#fff}
+.header-action,.email-button{background:#eee8f5;color:#302f3b;border-radius:10px;box-shadow:none}
+.header-action:hover,.email-button:hover{background:white;color:#242633}
+.intro{background:radial-gradient(ellipse at 15% 10%,rgba(236,201,163,.17),transparent 58%),radial-gradient(ellipse at 85% 85%,rgba(176,163,208,.19),transparent 60%),#32353e;padding:65px 0 79px}
+.intro .eyebrow{color:#d7cbe7}
+.intro h1{color:#fff;letter-spacing:-2px}
+.intro p{color:#d6d7e0}
+.updated{color:#c1becd}
+.content-layout{margin-top:-27px}
+.sidebar,.paper{background:white;border:1px solid #e7e5e9;border-radius:17px;box-shadow:0 8px 25px rgba(32,31,47,.045)}
+.sidebar{padding:23px}
+.sidebar strong{color:#7d8390}
+.sidebar a{color:#535a68}
+.sidebar a:hover{color:#6d5e92}
+.paper h2{color:#333641}
+.paper p,.paper li{color:#505b67}
+.paper strong{color:#343740}
+.paper section{border-color:#eceaee}
+.info-section{background:#f8f6fa;border:1px solid #e8e3ed!important;border-radius:13px}
+.info-section h2{color:#5f5478}
+.contact-icon{background:#eee9f3;color:#675a89}
+.contact-email{color:#675a89}
+.footer{background:#292c34;color:#bec0c9}
+.footer nav a{color:#d4d2db}.footer nav a:hover{color:#fff}
+@media(max-width:880px){.content-layout{grid-template-columns:1fr}.sidebar{position:static}}
+@media(prefers-reduced-motion:reduce){a,.header-action,.email-button{transition:none!important}}
