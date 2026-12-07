@@ -53,7 +53,7 @@ function showView(view) {
   $('website').classList.toggle('hidden', view !== 'website');
   $('auth-view').classList.toggle('hidden', view !== 'auth');
   $('application').classList.toggle('hidden', view !== 'app');
-  document.body.style.background = view === 'app' ? '#f3f6fa' : '#091528';
+  document.body.style.background = view === 'app' ? '#e9f0f2' : '#0b2632';
 }
 function routePath() {
   const hash = decodeURI(location.hash.substring(1));
@@ -113,9 +113,14 @@ function renderAuth(mode, invite = '') {
   });
 }
 function renderNav() {
-  const links=NAV.map(([key,label,icon])=>`<a class="nav-link ${state.page===key?'active':''}" href="#/app/${key}"><span class="navicon lp-icon-3d">${glassOutlineIcon(icon,20)}</span>${label}</a>`).join('');
-  $('app-nav').innerHTML=`<div>${links}</div>`;
-  $('mobile-app-menu').innerHTML=links + '<button data-action="logout">Sign out ⇥</button>';
+  const grouped = [
+    ['WORKSPACE', NAV.slice(0,2)],
+    ['SALES & ACTIVITY', NAV.slice(2,5)],
+    ['ORGANIZATION', NAV.slice(5)]
+  ];
+  const link=([key,label,icon])=>'<a class="nav-link '+(state.page===key?'active':'')+'" href="#/app/'+key+'"><span class="navicon lp-icon-3d">'+glassOutlineIcon(icon,20)+'</span><span>'+label+'</span><span class="nova-nav-arrow">↗</span></a>';
+  $('app-nav').innerHTML=grouped.map(([label,items])=>'<div class="nova-nav-group"><div class="nova-nav-group-title">'+label+'</div>'+items.map(link).join('')+'</div>').join('');
+  $('mobile-app-menu').innerHTML=NAV.map(link).join('')+'<button data-action="logout">Sign out ⇥</button>';
   $('mobile-app-menu').classList.add('hidden');
 }
 async function refreshPage() {
