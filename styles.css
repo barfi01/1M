@@ -1232,3 +1232,53 @@ body:has(.nova:not(.hidden)){background:#1b0c32!important;color:#f9f4ff!importan
 .auth-view .auth-card .info-box{background:#402a95!important;color:#e8d9ff!important;border-color:#6e5acb!important}
 .auth-view .auth-switch a,.auth-view .auth-card a{color:#ffd43b!important}
 @media(max-width:790px){.application .mobile-app-header,.application .mobile-app-menu{background:#21105d!important;color:#fff!important}.application .mobile-app-menu a.active{background:#245bff!important;color:#fff!important}}
+
+
+/* ORBIQRA REFERENCE BACKGROUND — smoky petrol blue, floating frosted stage */
+body:has(.nova:not(.hidden)){background:#102e3c!important}
+.website.nova{background:radial-gradient(ellipse 120% 64% at 50% -12%,#3b6672 0%,#244855 45%,#112e3b 77%,#0a202f 100%)!important;isolation:isolate}
+.website.nova:before{content:"";position:absolute;z-index:-1;pointer-events:none;top:0;left:0;right:0;height:1180px;background:radial-gradient(ellipse 49% 30% at 11% 49%,#aec9d044,transparent 77%),radial-gradient(ellipse 48% 40% at 91% 16%,#5c819446,transparent 78%),radial-gradient(ellipse 57% 31% at 55% 94%,#041722aa,transparent 79%);filter:blur(45px)}
+.nova-ambient-a{background:#87afc0!important;opacity:.18!important;filter:blur(120px)!important}
+.nova-ambient-b{background:#124a70!important;opacity:.3!important;filter:blur(95px)!important}
+.nova-header{background:rgba(19,49,62,.42)!important;border-bottom:1px solid #e5f4ff20!important;backdrop-filter:blur(23px)!important}
+.nova-hero{max-width:1440px!important;padding-top:95px!important;background:transparent!important}
+.nova-hero-intro{max-width:900px}
+.nova-hero h1{color:#f2f8ff!important}
+.nova-hero-intro>p{color:#c8dce4!important}
+.nova-overline{color:#d5e9f0!important}
+.nova-hero h1 em{background:linear-gradient(95deg,#e7f8fc 0%,#9bcde7 40%,#888aff 68%,#ffe078 100%)!important;-webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent!important}
+.nova-stage{margin-top:77px!important;max-width:1040px!important;height:552px!important;padding:18px!important;background:linear-gradient(132deg,#c0dce01f,#9cbed012 34%,#0f283900 75%)!important;border-radius:25px;border:1px solid #d2edf13b;box-shadow:0 45px 100px #0319259e,0 0 90px #9abeca12, inset 0 1px 0 #e7f8ff34;backdrop-filter:blur(15px)}
+.nova-screen{width:100%!important;height:100%!important;border-radius:17px!important;transform:rotateX(2deg) rotateY(-3deg)!important;background:#143343!important;border-color:#91b8c873!important;box-shadow:0 28px 68px #0618249e,0 0 40px #1d6dff15!important}
+.nova-stage:hover .nova-screen{transform:rotateX(0deg) rotateY(0deg) translateY(-3px)!important}
+.nova-screen-sidebar{background:#13283e!important}
+.nova-screen-main{background:linear-gradient(125deg,#1d285e,#173e64 63%,#162d50)!important}
+.nova-screen-metrics>div{background:#253e92!important}
+.nova-screen-metrics>div:nth-child(2){background:#612b8d!important}
+.nova-screen-metrics>div:nth-child(3){background:#7d2b5d!important}
+.nova-screen-columns>div{background:#172b57!important}
+.nova-screen-columns article{background:#30447d!important}
+.nova-float{background:rgba(31,52,81,.93)!important;border-color:#b0d1de70!important;color:#f7fbff!important;box-shadow:0 20px 45px #05192488!important}
+.nova-float strong{color:#f7fbff!important}
+.nova-float small{color:#c6dce8!important}
+.nova-float-top{right:-7%;top:45px}
+.nova-float-bottom{left:-7%;bottom:45px}
+.nova-preview-disclaimer,.nova-scroll-cue{color:#bed6e0!important}
+.nova-proof{background:#102e3d!important;color:#dfecf3!important;border-top:1px solid #7899ad38!important;border-bottom:1px solid #7899ad38!important}
+.nova-proof-inner>span{color:#9bb9cb!important}
+.nova-proof-inner>div>span{color:#abc5d2!important}
+.nova-proof-inner>div b{color:#f2f8ff!important}
+.nova-proof-inner i{color:#ffcf50!important}
+.nova-section,.nova-features{background:linear-gradient(180deg,#173849,#1c3153)!important}
+.nova-workflow{background:linear-gradient(130deg,#18324e,#22205d)!important}
+.nova-pricing{background:linear-gradient(180deg,#1e2252,#1a2f4c)!important}
+.nova-faq{background:linear-gradient(145deg,#173d52,#262252)!important}
+.nova-cta{background:radial-gradient(ellipse at 50% 20%,#506c8b55,transparent 70%),#172d45!important}
+.nova-footer{background:#0b2233!important}
+.nova-feature-primary{background:linear-gradient(135deg,#245bff,#6946cb)!important}
+.nova-feature-secondary{background:linear-gradient(135deg,#b92f58,#5a2cb2)!important}
+.nova-pricing .nova-plan:first-child{background:#2445a7!important}
+.nova-pricing .nova-plan-featured{background:linear-gradient(155deg,#6326ba,#9a39b2)!important}
+.nova-pricing .nova-plan:last-child{background:#722953!important}
+@media(max-width:1100px){.nova-float-top{right:0!important}.nova-float-bottom{left:0!important}}
+@media(max-width:760px){.nova-stage{height:410px!important;padding:9px!important;margin-top:55px!important}.nova-screen{transform:none!important}.nova-stage:hover .nova-screen{transform:none!important}.nova-hero{padding-top:66px!important}.nova-float-top{top:-15px!important}.nova-float-bottom{bottom:-18px!important}}
+@media(max-width:460px){.nova-stage{height:325px!important;padding:6px!important;border-radius:15px!important}.nova-hero h1{font-size:49px!important}}
